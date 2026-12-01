@@ -118,6 +118,28 @@
   "authorLegend": "† Equal contribution · * Corresponding author",
   "papers": [
     {
+      "id": "lowp",
+      "shortName": "LOWP",
+      "title": "Look Only Where You Plan for Real-Time End-to-End Urban Driving",
+      "authors": "Haohua Que, Tianle Zhu, Qianyi Wu, Zhipeng Bao, Handong Yao",
+      "year": 2027,
+      "venue": "UrbanState Workshop at WACV 2027",
+      "venueShort": "WACV UrbanState Workshop",
+      "status": "Spotlight Presentation",
+      "selected": false,
+      "summary": "One of two papers selected for a spotlight presentation. LOWP reads camera features along candidate driving trajectories for real-time planning.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2611.10264"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2611.10264"
+        }
+      ]
+    },
+    {
       "id": "senseswarm",
       "shortName": "SenseSwarm",
       "title": "SenseSwarm: Swarm Exploration via Neural Structure Estimation with Shared World-Anticipation for Rapid Mapping",
