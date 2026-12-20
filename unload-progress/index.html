@@ -28,9 +28,9 @@ table.rep td { white-space: normal; min-width: 7em; vertical-align: top; font-si
 ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.log b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
 </style></head><body><main>
 <h1>卸货实验进度</h1>
-<p class="when">更新于 12-19 23:32（美东时间），查进度时更新。</p>
+<p class="when">更新于 12-19 23:33（美东时间），查进度时更新。</p>
 <p class="lede"><b>先算后抓验证车：跑完 5 / 9，在跑 4。新模型：跑完。</b></p>
-<h2>最新汇报（12-19 23:50 美东）</h2>
+<h2>最新汇报（12-19 23:33 美东）</h2>
 <div class="wrap"><table class="rep"><thead><tr><th>工作项目</th><th>当前进度</th><th>已确认的问题</th><th>原因及证据</th><th>修复方案</th><th>验证结果</th><th>预计完成时间</th></tr></thead><tbody>
 <tr><td>P0 动作与后果对应</td><td>已改，未全量</td><td>旧标签把下一条存档当抓后状态；独立复现 220 条跨了不是 1 次的尝试（编号相同 136、隔多次 84）</td><td>标签程序第 378–401 行；规划器向前看无候选时直接抓、不存档</td><td>新版只认紧接着的下一次尝试，并和执行轨迹核对；其余屏蔽并写明原因</td><td>152 个决策：A_2_10_d012 屏蔽（隔 9 次）；保留 133 个，轨迹核对最大差 3.7 mm</td><td>约 00:30（雷达算完自动生成）</td></tr>
 <tr><td>P0 雷达扫描时刻</td><td>全量重算中（23:26 时 2,568 / 3,098）</td><td>旧回访用的是尝试结束那一帧</td><td>回访工具取了抓完的时刻；第一批录制没存决策时刻</td><td>逐帧比对录制点云找回原帧，只重算雷达；旧版留着</td><td>对上比例中位 100 %；不到 99 % 的来自没有执行轨迹的车，整条排除</td><td>约 23:45；修正样本约 00:30</td></tr>
@@ -53,7 +53,7 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <div class="wrap"><table><thead><tr><th>方法</th><th>车</th><th>状态</th><th class="n">送上</th><th class="n">开抓次数</th><th class="n">底盘动作</th><th class="n">算过不抓</th><th class="n">往前一步</th><th class="n">抓的过程中要动底盘</th></tr></thead><tbody>
 <tr><td>参考</td><td>1000100</td><td><span class="pill run">在跑</span></td><td class="n">27</td><td class="n">30</td><td class="n">3</td><td class="n">49</td><td class="n">3</td><td class="n">1</td></tr>
 <tr><td>参考</td><td>1000113</td><td><span class="pill run">在跑</span></td><td class="n">27</td><td class="n">27</td><td class="n">2</td><td class="n">22</td><td class="n">2</td><td class="n">0</td></tr>
-<tr><td>参考</td><td>1000124</td><td><span class="pill run">在跑</span></td><td class="n">23</td><td class="n">24</td><td class="n">3</td><td class="n">34</td><td class="n">3</td><td class="n">1</td></tr>
+<tr><td>参考</td><td>1000124</td><td><span class="pill run">在跑</span></td><td class="n">23</td><td class="n">25</td><td class="n">3</td><td class="n">34</td><td class="n">3</td><td class="n">1</td></tr>
 <tr><td>规则</td><td>1000100</td><td><span class="pill ok">跑完</span></td><td class="n">20</td><td class="n">34</td><td class="n">6</td><td class="n">60</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td>规则</td><td>1000113</td><td><span class="pill ok">跑完</span></td><td class="n">18</td><td class="n">27</td><td class="n">1</td><td class="n">15</td><td class="n">1</td><td class="n">4</td></tr>
 <tr><td>规则</td><td>1000124</td><td><span class="pill ok">跑完</span></td><td class="n">8</td><td class="n">13</td><td class="n">3</td><td class="n">23</td><td class="n">4</td><td class="n">0</td></tr>
@@ -89,7 +89,7 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <tr><td>哪些箱子会被带塌</td><td class="n">0.81</td><td class="n">训练中</td></tr>
 </tbody></table></div>
 <h2>记录</h2><ul class="log">
-<li><b>12-19 23:4x</b>验证车提前收工的原因（读执行轨迹）：结束的 5 局都是抓的过程中有箱子掉到车前地上，智能体往前的极限停在这个箱子前面，这一站又没有可抓的，就收工了。（23:3x 第一次算时我把极限的读法弄错了，写过“3 局对上、2 局没核对”，改正后 5 局都对上。）</li>
+<li><b>12-19 23:3x</b>验证车提前收工的原因（更正）（读执行轨迹）：结束的 5 局都是抓的过程中有箱子掉到车前地上，智能体往前的极限停在这个箱子前面，这一站又没有可抓的，就收工了。（23:3x 第一次算时我把极限的读法弄错了，写过“3 局对上、2 局没核对”，改正后 5 局都对上。）</li>
 <li><b>12-19 23:19</b>箱底修正开 / 关的离线对照补上 2、3 档：托叉候选箱底差 3 cm 以上，开 41 / 49 %，关 12 / 21 %；修正把箱底中位往高了估 14–20 mm。四个档都是同一个方向。</li>
 <li><b>12-19 22:5x</b>独立复现标签问题：第一批 3,098 个决策里，旧版 220 条“抓后状态”跨了不是 1 次的尝试（编号相同 136、隔多次 84），和独立检查一致；新版全部屏蔽。</li>
 <li><b>12-19 22:59</b>箱底修正开 / 关的离线对照（0、1 档同一批 367 个决策，只改这一项）：闭环默认的箱底修正让托叉候选里箱底差 3 cm 以上的比例 0 档 5 → 10 %、1 档 11 → 37 %。这是离线箱底估计的结论，闭环掉箱是否因此还要做单变量闭环对照。</li>
