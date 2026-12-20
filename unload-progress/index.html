@@ -28,36 +28,37 @@ table.rep td { white-space: normal; min-width: 7em; vertical-align: top; font-si
 ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.log b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
 </style></head><body><main>
 <h1>卸货实验进度</h1>
-<p class="when">更新于 12-19 23:33（美东时间），查进度时更新。</p>
-<p class="lede"><b>先算后抓验证车：跑完 5 / 9，在跑 4。新模型：跑完。</b></p>
-<h2>最新汇报（12-19 23:33 美东）</h2>
+<p class="when">更新于 12-20 00:11（美东时间），查进度时更新。</p>
+<p class="lede"><b>先算后抓验证车：跑完 6 / 9，在跑 3。新模型：跑完。</b></p>
+<h2>最新汇报（12-20 00:11 美东）</h2>
 <div class="wrap"><table class="rep"><thead><tr><th>工作项目</th><th>当前进度</th><th>已确认的问题</th><th>原因及证据</th><th>修复方案</th><th>验证结果</th><th>预计完成时间</th></tr></thead><tbody>
-<tr><td>P0 动作与后果对应</td><td>已改，未全量</td><td>旧标签把下一条存档当抓后状态；独立复现 220 条跨了不是 1 次的尝试（编号相同 136、隔多次 84）</td><td>标签程序第 378–401 行；规划器向前看无候选时直接抓、不存档</td><td>新版只认紧接着的下一次尝试，并和执行轨迹核对；其余屏蔽并写明原因</td><td>152 个决策：A_2_10_d012 屏蔽（隔 9 次）；保留 133 个，轨迹核对最大差 3.7 mm</td><td>约 00:30（雷达算完自动生成）</td></tr>
-<tr><td>P0 雷达扫描时刻</td><td>全量重算中（23:26 时 2,568 / 3,098）</td><td>旧回访用的是尝试结束那一帧</td><td>回访工具取了抓完的时刻；第一批录制没存决策时刻</td><td>逐帧比对录制点云找回原帧，只重算雷达；旧版留着</td><td>对上比例中位 100 %；不到 99 % 的来自没有执行轨迹的车，整条排除</td><td>约 23:45；修正样本约 00:30</td></tr>
-<tr><td>P0 状态恢复后箱子移动</td><td>全量确认中</td><td>现象：超过 1 cm 的都是车厢外已送走的箱子</td><td>296 个决策里车厢内最大 5.0 mm</td><td>车厢内移动超过 1 cm 的决策，试拉结果整组屏蔽</td><td>待全量</td><td>约 00:30</td></tr>
+<tr><td>P0 动作与后果对应</td><td>全量重新生成中（00:09 起）</td><td>旧标签把下一条存档当抓后状态；独立复现 220 条跨了不是 1 次的尝试（编号相同 136、隔多次 84）</td><td>标签程序第 378–401 行；规划器向前看无候选时直接抓、不存档</td><td>新版只认紧接着的下一次尝试，并和执行轨迹核对；其余屏蔽并写明原因</td><td>152 个决策：A_2_10_d012 屏蔽（隔 9 次）；保留 133 个，轨迹核对最大差 3.7 mm。23:42 第一次全量生成因我写的缓存太占内存，00:04 停掉重来</td><td>约 00:45</td></tr>
+<tr><td>P0 雷达扫描时刻</td><td>全量重算完成（23:42，3,098 个决策、0 失败）</td><td>旧回访用的是尝试结束那一帧</td><td>回访工具取了抓完的时刻；第一批录制没存决策时刻</td><td>逐帧比对录制点云找回原帧，只重算雷达；旧版留着</td><td>对上比例中位 100 %；完整模式（试拉 + 雷达）在 2 个决策上和只算雷达的逐位相同，试拉结果和旧回访相同</td><td>已完成；第二批录制的回访待起</td></tr>
+<tr><td>P0 状态恢复后箱子移动</td><td>全量确认中</td><td>现象：超过 1 cm 的都是车厢外已送走的箱子</td><td>296 个决策里车厢内最大 5.0 mm</td><td>车厢内移动超过 1 cm 的决策，试拉结果整组屏蔽</td><td>待全量</td><td>约 00:45（随修正样本出）</td></tr>
 <tr><td>P0 箱底与箱面中心误差</td><td>0–3 档离线对照完成；闭环对照排队</td><td>已由离线对照确认：闭环默认的箱底修正把箱底往高了估。托叉候选箱底差 3 cm 以上，0 / 1 / 2 / 3 档：开 10 / 37 / 41 / 49 %，关 5 / 11 / 12 / 21 %</td><td>同一批决策只改修正开 / 关（每档每 4 个决策取 1 个，共 775 个）。修正在智能体第 419–427 行：8 cm 内挪到下面箱子的顶上并取最高的，而下面箱子的顶本身也是估的</td><td>闭环单变量对照：只把修正关掉，我们和规则方法同 3 辆 0 档，验证车跑完自动开始</td><td>箱面中心本身差 3 cm 以上 5–8 %；按清单对上的箱高再加 0–10 个百分点</td><td>闭环对照约 02:00–05:00</td></tr>
 <tr><td>P1 下视方向报警</td><td>检查程序已改并核对</td><td>报警来自下相机 20° 俯视</td><td>—</td><td>自动检查样本相机与录制相机的夹角是否等于俯视角</td><td>上相机 152 / 152、下相机 416 / 416 符合</td><td>已完成</td></tr>
+<tr><td>数据生成程序的内存</td><td>已修、重跑中</td><td>我在生成程序里加的轨迹缓存把每辆车整段轨迹都留着，每个进程 6–7 GB，整机可用内存掉到 1.9 GB</td><td>进程内存实测；改成一次只留一辆车后 31 个决策试跑峰值 1.9 GB，输出和之前一致（另有一处旧的小问题：吸嘴数和处理顺序有关，记下没改）</td><td>按进程号停掉自己的生成进程，改缓存，重新全量生成；加了内存看守</td><td>没有别的进程受影响</td><td>约 00:45</td></tr>
 <tr><td>P2 重训</td><td>暂停</td><td>今晚训完的新模型用了含上述错误的数据</td><td>—</td><td>数据修好后重训</td><td>离线分数只作参考，不上车</td><td>数据修好后</td></tr>
 <tr><td>先算后抓验证车</td><td>9 局里 6 局结束：参考 3 局、我们 1 局还在跑</td><td>结束的 5 局都在货墙没卸完时宣布这一站没有可抓的。原因已从轨迹确认、5 局相同：抓的过程中有箱子掉到车前地上，智能体往前的极限停在这个箱子前面，执行器往前找不到下一站</td><td>5 局的极限都在掉下的箱子中心前 17–24 cm（规则 0.43 / 0.77 / 1.51，我们 0.84 / 0.26；箱子 0.60 / 1.01 / 1.72 / 1.08 / 0.47）。12-10 旧口径 29 辆里 20 辆也是这样收工</td><td>待用户定：给三种方法同样加“车前地上的先捡”（12-10 的手写规则，临时），还是放进网络和数据</td><td>抓的过程中要动底盘 0 次</td><td>参考 3 局约 01:00–02:30</td></tr>
 </tbody></table></div><p></p>
 <div class="wrap"><table class="rep"><thead><tr><th>服务器</th><th>GPU</th><th>当前任务</th><th>GPU 利用率</th><th>完成量</th><th>有效产出</th><th>预计结束时间</th></tr></thead><tbody>
-<tr><td>计算服务器</td><td>卡 0</td><td>空（箱底离线对照 23:19 跑完）；修正样本出来后给新旧两个模型在修正后的验证集上打分</td><td>0 %</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>计算服务器</td><td>卡 0</td><td>空；修正样本出来后给新旧两个模型在修正后的验证集上打分（只打分不训练）</td><td>0 %</td><td>—</td><td>—</td><td>打分约 00:45–01:45</td></tr>
 <tr><td>计算服务器</td><td>卡 1</td><td>闭环用的特征服务（和别的会话共用）</td><td>低</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>计算服务器</td><td>CPU</td><td>雷达全量重算</td><td>—</td><td>2,568 / 3,098（23:26）</td><td>修正后的训练雷达</td><td>约 23:45</td></tr>
-<tr><td>计算服务器</td><td>CPU</td><td>验证车 9 局（之后自动接箱底修正关掉的 6 局）</td><td>—</td><td>规则 20 / 18 / 8、我们 16 / 16 已结束；参考 3 局、我们 1 局在跑</td><td>先算后抓能否跑通</td><td>nb8 约 01:00–02:30，接着 6 局约 3 小时</td></tr>
+<tr><td>计算服务器</td><td>CPU</td><td>修正样本重新生成（16 个进程）</td><td>—</td><td>00:09 开始</td><td>修正后的训练样本和质量报告</td><td>约 00:45</td></tr>
+<tr><td>计算服务器</td><td>CPU</td><td>验证车 9 局：参考 3 局在跑；之后箱底修正关掉的 6 局（渲染服务器已重开）</td><td>—</td><td>规则 20 / 18 / 8、我们 16 / 16 / 1000100 已结束</td><td>先算后抓能否跑通</td><td>参考约 01:00–02:30；之后 6 局约 3 小时</td></tr>
 <tr><td>计算服务器</td><td>CPU</td><td>剩下 197 辆录制（同时最多 20 辆）</td><td>—</td><td>46 / 197（23:26）</td><td>原始轨迹，标签以后用新版重打</td><td>明天中午前后</td></tr>
-<tr><td>渲染工作站</td><td>RTX PRO 5000</td><td>3 个闭环渲染服务，加两路旧相机彩色补画</td><td>间歇</td><td>补画每台约 1,100 / 1,143</td><td>训练彩色图</td><td>约 23:30</td></tr>
+<tr><td>渲染工作站</td><td>RTX PRO 5000</td><td>3 个闭环渲染服务（23:57–00:02 重开），两路训练彩色图补画</td><td>间歇</td><td>—</td><td>训练彩色图</td><td>—</td></tr>
 </tbody></table></div><p></p>
 <h2>先算后抓验证车</h2>
 <p class="note">同样 3 辆 0 档车，参考、规则、我们三种方法，同一套执行器：抓之前先算，只用手臂够得着、拉得出来才抓；抓的过程中底盘锁住；这一站没得抓了底盘往前一步。三种方法只在挑哪个箱子上不同。送上 = 放上皮带的箱数，每车共 40 箱；底盘动作不算开进车厢的第一下。</p>
 <div class="wrap"><table><thead><tr><th>方法</th><th>车</th><th>状态</th><th class="n">送上</th><th class="n">开抓次数</th><th class="n">底盘动作</th><th class="n">算过不抓</th><th class="n">往前一步</th><th class="n">抓的过程中要动底盘</th></tr></thead><tbody>
-<tr><td>参考</td><td>1000100</td><td><span class="pill run">在跑</span></td><td class="n">27</td><td class="n">30</td><td class="n">3</td><td class="n">49</td><td class="n">3</td><td class="n">1</td></tr>
-<tr><td>参考</td><td>1000113</td><td><span class="pill run">在跑</span></td><td class="n">27</td><td class="n">27</td><td class="n">2</td><td class="n">22</td><td class="n">2</td><td class="n">0</td></tr>
-<tr><td>参考</td><td>1000124</td><td><span class="pill run">在跑</span></td><td class="n">23</td><td class="n">25</td><td class="n">3</td><td class="n">34</td><td class="n">3</td><td class="n">1</td></tr>
+<tr><td>参考</td><td>1000100</td><td><span class="pill run">在跑</span></td><td class="n">31</td><td class="n">35</td><td class="n">4</td><td class="n">58</td><td class="n">4</td><td class="n">2</td></tr>
+<tr><td>参考</td><td>1000113</td><td><span class="pill run">在跑</span></td><td class="n">30</td><td class="n">32</td><td class="n">3</td><td class="n">35</td><td class="n">3</td><td class="n">1</td></tr>
+<tr><td>参考</td><td>1000124</td><td><span class="pill run">在跑</span></td><td class="n">29</td><td class="n">31</td><td class="n">3</td><td class="n">36</td><td class="n">3</td><td class="n">1</td></tr>
 <tr><td>规则</td><td>1000100</td><td><span class="pill ok">跑完</span></td><td class="n">20</td><td class="n">34</td><td class="n">6</td><td class="n">60</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td>规则</td><td>1000113</td><td><span class="pill ok">跑完</span></td><td class="n">18</td><td class="n">27</td><td class="n">1</td><td class="n">15</td><td class="n">1</td><td class="n">4</td></tr>
 <tr><td>规则</td><td>1000124</td><td><span class="pill ok">跑完</span></td><td class="n">8</td><td class="n">13</td><td class="n">3</td><td class="n">23</td><td class="n">4</td><td class="n">0</td></tr>
-<tr><td>我们</td><td>1000100</td><td><span class="pill run">在跑</span></td><td class="n">23</td><td class="n">35</td><td class="n">7</td><td class="n">75</td><td class="n">7</td><td class="n">8</td></tr>
+<tr><td>我们</td><td>1000100</td><td><span class="pill ok">跑完</span></td><td class="n">23</td><td class="n">35</td><td class="n">7</td><td class="n">92</td><td class="n">7</td><td class="n">9</td></tr>
 <tr><td>我们</td><td>1000113</td><td><span class="pill ok">跑完</span></td><td class="n">16</td><td class="n">26</td><td class="n">1</td><td class="n">17</td><td class="n">1</td><td class="n">4</td></tr>
 <tr><td>我们</td><td>1000124</td><td><span class="pill ok">跑完</span></td><td class="n">16</td><td class="n">34</td><td class="n">1</td><td class="n">33</td><td class="n">2</td><td class="n">2</td></tr>
 </tbody></table></div>
@@ -75,10 +76,10 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <tr><td>新样本（两台相机）</td><td class="n">5842</td><td class="n">5964</td><td>个</td><td><span class="bar"><i style="width:98.0%"></i></span> <span class="pct">98 %</span></td><td><span class="pill run">在跑</span></td></tr>
 <tr><td>雷达特征</td><td class="n">5836</td><td class="n">5842</td><td>个</td><td><span class="bar"><i style="width:99.9%"></i></span> <span class="pct">100 %</span></td><td><span class="pill run">在跑</span></td></tr>
 <tr><td>新模型训练</td><td class="n">20</td><td class="n">20</td><td>轮</td><td><span class="bar"><i style="width:100.0%"></i></span> <span class="pct">100 %</span></td><td><span class="pill ok">跑完</span></td></tr>
-<tr><td>第二批 197 辆：无噪声录制（录完）</td><td class="n">46</td><td class="n">197</td><td>辆</td><td><span class="bar"><i style="width:23.4%"></i></span> <span class="pct">23 %</span></td><td><span class="pill run">在录 29 辆</span></td></tr>
-<tr><td>第二批：补拉危险面</td><td class="n">509</td><td class="n">1368</td><td>个决策</td><td><span class="bar"><i style="width:37.2%"></i></span> <span class="pct">37 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>第二批：上相机彩色</td><td class="n">1230</td><td class="n">1368</td><td>帧</td><td><span class="bar"><i style="width:89.9%"></i></span> <span class="pct">90 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>第二批：下相机彩色</td><td class="n">1214</td><td class="n">1368</td><td>帧</td><td><span class="bar"><i style="width:88.7%"></i></span> <span class="pct">89 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批 197 辆：无噪声录制（录完）</td><td class="n">53</td><td class="n">197</td><td>辆</td><td><span class="bar"><i style="width:26.9%"></i></span> <span class="pct">27 %</span></td><td><span class="pill run">在录 22 辆</span></td></tr>
+<tr><td>第二批：补拉危险面</td><td class="n">509</td><td class="n">1418</td><td>个决策</td><td><span class="bar"><i style="width:35.9%"></i></span> <span class="pct">36 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：上相机彩色</td><td class="n">1332</td><td class="n">1418</td><td>帧</td><td><span class="bar"><i style="width:93.9%"></i></span> <span class="pct">94 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：下相机彩色</td><td class="n">1280</td><td class="n">1418</td><td>帧</td><td><span class="bar"><i style="width:90.3%"></i></span> <span class="pct">90 %</span></td><td><span class="pill run">在跑</span></td></tr>
 </tbody></table></div>
 <h2>世界模型预测得准不准</h2>
 <p class="note">同一批验证数据（训练没用过的车）：10,087 次试抓，一半有后果（没抓成、带动、带塌）。分数是 AUC：0.5 等于瞎猜，1 是全对。</p>
@@ -89,6 +90,7 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <tr><td>哪些箱子会被带塌</td><td class="n">0.81</td><td class="n">训练中</td></tr>
 </tbody></table></div>
 <h2>记录</h2><ul class="log">
+<li><b>12-20 00:0x</b>修正样本第一次全量生成时，我写的轨迹缓存太占内存（每个进程 6–7 GB，整机可用内存掉到 1.9 GB），按进程号停掉、改好、00:09 重新生成。回访完整模式在 2 个决策上核对通过；渲染服务器为下一批重开了。</li>
 <li><b>12-19 23:3x</b>验证车提前收工的原因（更正）（读执行轨迹）：结束的 5 局都是抓的过程中有箱子掉到车前地上，智能体往前的极限停在这个箱子前面，这一站又没有可抓的，就收工了。（23:3x 第一次算时我把极限的读法弄错了，写过“3 局对上、2 局没核对”，改正后 5 局都对上。）</li>
 <li><b>12-19 23:19</b>箱底修正开 / 关的离线对照补上 2、3 档：托叉候选箱底差 3 cm 以上，开 41 / 49 %，关 12 / 21 %；修正把箱底中位往高了估 14–20 mm。四个档都是同一个方向。</li>
 <li><b>12-19 22:5x</b>独立复现标签问题：第一批 3,098 个决策里，旧版 220 条“抓后状态”跨了不是 1 次的尝试（编号相同 136、隔多次 84），和独立检查一致；新版全部屏蔽。</li>
