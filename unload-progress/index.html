@@ -28,7 +28,7 @@ table.rep td { white-space: normal; min-width: 7em; vertical-align: top; font-si
 ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.log b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
 </style></head><body><main>
 <h1>卸货实验进度</h1>
-<p class="when">更新于 12-20 00:46（美东时间），查进度时更新。</p>
+<p class="when">更新于 12-20 00:47（美东时间），查进度时更新。</p>
 <p class="lede"><b>先算后抓验证车：跑完 8 / 9，在跑 1。新模型：跑完。</b></p>
 <h2>最新汇报（12-20 00:46 美东）</h2>
 <div class="wrap"><table class="rep"><thead><tr><th>工作项目</th><th>当前进度</th><th>已确认的问题</th><th>原因及证据</th><th>修复方案</th><th>验证结果</th><th>预计完成时间</th></tr></thead><tbody>
@@ -77,17 +77,17 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <tr><td>雷达特征</td><td class="n">5836</td><td class="n">5842</td><td>个</td><td><span class="bar"><i style="width:99.9%"></i></span> <span class="pct">100 %</span></td><td><span class="pill run">在跑</span></td></tr>
 <tr><td>新模型训练</td><td class="n">20</td><td class="n">20</td><td>轮</td><td><span class="bar"><i style="width:100.0%"></i></span> <span class="pct">100 %</span></td><td><span class="pill ok">跑完</span></td></tr>
 <tr><td>第二批 197 辆：无噪声录制（录完）</td><td class="n">60</td><td class="n">197</td><td>辆</td><td><span class="bar"><i style="width:30.5%"></i></span> <span class="pct">30 %</span></td><td><span class="pill run">在录 20 辆</span></td></tr>
-<tr><td>第二批：补拉危险面</td><td class="n">509</td><td class="n">1487</td><td>个决策</td><td><span class="bar"><i style="width:34.2%"></i></span> <span class="pct">34 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>第二批：上相机彩色</td><td class="n">1398</td><td class="n">1487</td><td>帧</td><td><span class="bar"><i style="width:94.0%"></i></span> <span class="pct">94 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>第二批：下相机彩色</td><td class="n">1382</td><td class="n">1487</td><td>帧</td><td><span class="bar"><i style="width:92.9%"></i></span> <span class="pct">93 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：补拉危险面</td><td class="n">509</td><td class="n">1489</td><td>个决策</td><td><span class="bar"><i style="width:34.2%"></i></span> <span class="pct">34 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：上相机彩色</td><td class="n">1403</td><td class="n">1489</td><td>帧</td><td><span class="bar"><i style="width:94.2%"></i></span> <span class="pct">94 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：下相机彩色</td><td class="n">1384</td><td class="n">1489</td><td>帧</td><td><span class="bar"><i style="width:92.9%"></i></span> <span class="pct">93 %</span></td><td><span class="pill run">在跑</span></td></tr>
 </tbody></table></div>
 <h2>世界模型预测得准不准</h2>
 <p class="note">验证用训练没用过的车。分数是 AUC：0.5 等于瞎猜，1 是全对。每格两个数：修正前的验证集（10,087 次试抓）/ 修正后的验证集（9,935 次：雷达换成决策时刻、跨动作的标签屏蔽）。新模型是 12-19 晚用修正前的数据训的临时模型，只打分，没有上车。两个模型在修正前后几乎一样，说明那两处数据错误不是新模型分数高的原因。</p>
 <div class="wrap"><table><thead><tr><th>预测什么</th><th class="n">现在闭环用的模型</th><th class="n">新模型</th></tr></thead><tbody>
-<tr><td>这一抓会不会失败</td><td class="n">0.68 / 0.68</td><td class="n">0.90 / 0.90</td></tr>
-<tr><td>会不会掉箱</td><td class="n">0.62 / 0.62</td><td class="n">0.93 / 0.93</td></tr>
-<tr><td>旁边哪些箱子会被带动</td><td class="n">0.74 / 0.74</td><td class="n">0.99 / 0.99</td></tr>
-<tr><td>哪些箱子会被带塌</td><td class="n">0.81 / 0.81</td><td class="n">0.99 / 0.99</td></tr>
+<tr><td>这一抓会不会失败</td><td class="n">0.679 / 0.676</td><td class="n">0.902 / 0.900</td></tr>
+<tr><td>会不会掉箱</td><td class="n">0.621 / 0.619</td><td class="n">0.932 / 0.931</td></tr>
+<tr><td>旁边哪些箱子会被带动</td><td class="n">0.735 / 0.740</td><td class="n">0.985 / 0.985</td></tr>
+<tr><td>哪些箱子会被带塌</td><td class="n">0.805 / 0.806</td><td class="n">0.991 / 0.991</td></tr>
 </tbody></table></div>
 <h2>记录</h2><ul class="log">
 <li><b>12-20 00:4x</b>新旧两个模型在修正后的验证集上打分：几乎不变（变化 ≤ 0.005），我猜的“新模型从抓完以后的雷达里看到了结果”不成立。另发现之前的箱底离线拆解用的是抓完那一帧的雷达，开 / 关的对比不受影响，绝对数换成决策时刻的雷达重算。</li>
