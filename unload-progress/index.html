@@ -138,7 +138,7 @@ article nav{gap:6px 15px}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section class="live-top" aria-label="最近一次实验快照"><time>进度快照　2026-12-20 15:40 UTC</time><p>局部验证共 14 局，覆盖 6 个场景。有效完结 5 局，在跑 9 局。V4 已记录 8 / 20 轮（在训）。</p></section><nav class="live-nav" aria-label="页面导航"><a href="#snapshot">本轮进度</a><a href="#issues">问题表</a><a href="review-20261220/">复核独立页</a><a href="#previous">历史汇报</a></nav>
+<section class="live-top" aria-label="最近一次实验快照"><time>进度快照　2026-12-20 15:48 UTC</time><p>局部验证共 14 局，覆盖 6 个场景。有效完结 5 局，在跑 9 局。V4 已记录 10 / 20 轮（在训）。</p></section><nav class="live-nav" aria-label="页面导航"><a href="#work-progress">工作进度</a><a href="#snapshot">实验明细</a><a href="#issues">问题表</a><a href="review-20261220/">复核独立页</a><a href="#previous">历史汇报</a></nav><section id="work-progress" aria-labelledby="work-title"><h2 id="work-title" style="margin-top:12px">工作进度</h2><div class="wrap"><table class="rep" style="line-height:1.55"><colgroup><col style="width:20%"><col style="width:24%"><col></colgroup><thead><tr><th scope="col">工作项目</th><th scope="col">当前进度</th><th scope="col">状态与说明</th></tr></thead><tbody><tr><td><strong>第一批采集</strong></td><td>98 / 103 辆有效</td><td>已有 98 份报告</td></tr><tr><td><strong>第二批采集</strong></td><td>99 / 197 辆有效</td><td>已有 102 份报告，在录 20 辆</td></tr><tr><td><strong>第二批回访</strong></td><td>1,764 / 2,697 份</td><td>暂停新回访。此处只统计回访文件。</td></tr><tr><td><strong>执行器局部验证</strong></td><td>5 / 14 局有效</td><td>覆盖 6 个场景，9 局在跑</td></tr><tr><td><strong>V4 原版训练</strong></td><td>10 / 20 轮</td><td>在训，沿用原训练器。</td></tr><tr><td><strong>失败原因复核</strong></td><td>158 条已复核</td><td>12 月 20 日隔离 18 条。保留的 140 次未送达中，81 次进入恢复时仍持箱。</td></tr><tr><td><strong>完整机器人反事实</strong></td><td>1 / 2 组通过</td><td>隔离 1 组，待核 0 组。通过仅表示动作可对照，入训另行核实。</td></tr><tr><td><strong>旧权重复评</strong></td><td>426 次完整执行</td><td>已复评，按更正后的标签统计。</td></tr><tr><td><strong>修正后重训</strong></td><td>待核实</td><td>尚无可核实的重训轮次。</td></tr></tbody></table></div></section>
 <!-- progress:end -->
 <article id="review-20261220">
 <header class="brief">
@@ -324,19 +324,19 @@ article nav{gap:6px 15px}
 <section id="snapshot"><h2>本轮实验进度</h2>
 <small>送达和开抓次数只取已通过物理审计的整局报告。底盘动作含首次进车，按轴向移动至少 1 厘米计数。横线表示尚无可用结果。</small>
 <div class="wrap"><table class=""><thead><tr><th scope="col">方法</th><th scope="col">场景</th><th scope="col">状态</th><th scope="col">送达</th><th scope="col">开抓</th><th scope="col">底盘动作</th><th scope="col">未执行</th><th scope="col">前进</th><th scope="col">移动被拦</th><th scope="col">物理审计</th></tr></thead><tbody><tr><td>自研</td><td>0 档 · 1000100</td><td>跑完</td><td>27</td><td>31</td><td>5</td><td>70</td><td>5</td><td>3</td><td>通过</td></tr>
-<tr><td>自研</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>4</td><td>42</td><td>4</td><td>0</td><td>—</td></tr>
+<tr><td>自研</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>4</td><td>43</td><td>4</td><td>0</td><td>—</td></tr>
 <tr><td>自研</td><td>0 档 · 1000124</td><td>跑完</td><td>19</td><td>24</td><td>1</td><td>24</td><td>1</td><td>1</td><td>通过</td></tr>
 <tr><td>自研</td><td>1 档 · 1000101</td><td>跑完</td><td>8</td><td>16</td><td>2</td><td>23</td><td>2</td><td>0</td><td>通过</td></tr>
 <tr><td>自研</td><td>1 档 · 1000104</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>16</td><td>2</td><td>1</td><td>—</td></tr>
 <tr><td>自研</td><td>1 档 · 1000109</td><td>在跑</td><td>—</td><td>—</td><td>0</td><td>8</td><td>0</td><td>0</td><td>—</td></tr>
-<tr><td>规则</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>5</td><td>63</td><td>5</td><td>3</td><td>—</td></tr>
-<tr><td>规则</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>33</td><td>2</td><td>0</td><td>—</td></tr>
+<tr><td>规则</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>5</td><td>64</td><td>5</td><td>3</td><td>—</td></tr>
+<tr><td>规则</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>36</td><td>2</td><td>0</td><td>—</td></tr>
 <tr><td>规则</td><td>0 档 · 1000124</td><td>跑完</td><td>19</td><td>23</td><td>1</td><td>19</td><td>1</td><td>1</td><td>通过</td></tr>
-<tr><td>规则</td><td>1 档 · 1000101</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>14</td><td>2</td><td>0</td><td>—</td></tr>
+<tr><td>规则</td><td>1 档 · 1000101</td><td>在跑</td><td>—</td><td>—</td><td>3</td><td>14</td><td>3</td><td>0</td><td>—</td></tr>
 <tr><td>规则</td><td>1 档 · 1000104</td><td>跑完</td><td>5</td><td>13</td><td>1</td><td>15</td><td>2</td><td>1</td><td>通过</td></tr>
-<tr><td>规则</td><td>1 档 · 1000109</td><td>在跑</td><td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>
-<tr><td>参考</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>1</td><td>18</td><td>1</td><td>2</td><td>—</td></tr>
-<tr><td>参考</td><td>0 档 · 1000124</td><td>在跑</td><td>—</td><td>—</td><td>3</td><td>32</td><td>3</td><td>1</td><td>—</td></tr></tbody></table></div>
+<tr><td>规则</td><td>1 档 · 1000109</td><td>在跑</td><td>—</td><td>—</td><td>0</td><td>1</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>参考</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>1</td><td>19</td><td>1</td><td>2</td><td>—</td></tr>
+<tr><td>参考</td><td>0 档 · 1000124</td><td>在跑</td><td>—</td><td>—</td><td>3</td><td>34</td><td>3</td><td>1</td><td>—</td></tr></tbody></table></div>
 <h3>数据与训练</h3><small>录制按有效整局计数。文件覆盖、相机视图、独立决策分别统计。此处 V4 训练沿用原任务，未采用本次更正后的训练器。</small>
 <div class="wrap"><table class=""><thead><tr><th scope="col">项目</th><th scope="col">完成</th><th scope="col">总量</th><th scope="col">单位</th><th scope="col">进度</th><th scope="col">状态</th></tr></thead><tbody><tr><td>第一批录制，已有有效整局报告</td><td>98</td><td>103</td><td>辆</td><td>95.1%</td><td>有报告 98 辆</td></tr>
 <tr><td>第一批回访试拉文件</td><td>2982</td><td>3098</td><td>个决策</td><td>96.3%</td><td>未齐</td></tr>
@@ -347,14 +347,14 @@ article nav{gap:6px 15px}
 <tr><td>第一批配套雷达特征文件</td><td>5798</td><td>5798</td><td>个视图</td><td>100.0%</td><td>齐全</td></tr>
 <tr><td>训练划分，合并上、下相机</td><td>2339</td><td>—</td><td>个决策</td><td>—</td><td>79 个场景</td></tr>
 <tr><td>验证划分，合并上、下相机</td><td>541</td><td>—</td><td>个决策</td><td>—</td><td>21 个场景</td></tr>
-<tr><td>V4 原训练流程，按完成的轮次统计</td><td>8</td><td>20</td><td>轮</td><td>40.0%</td><td>在训</td></tr>
+<tr><td>V4 原训练流程，按完成的轮次统计</td><td>10</td><td>20</td><td>轮</td><td>50.0%</td><td>在训</td></tr>
 <tr><td>完整机器人回放，按存档统计通过的对照</td><td>1</td><td>2</td><td>组</td><td>50.0%</td><td>隔离 1 组，待核 0 组</td></tr>
 <tr><td>更正口径复评，有效完整执行</td><td>426</td><td>—</td><td>次</td><td>—</td><td>已复评</td></tr>
 <tr><td>更正训练器，按完成的轮次统计</td><td>—</td><td>20</td><td>轮</td><td>—</td><td>待核</td></tr>
-<tr><td>第二批录制，已有有效整局报告</td><td>98</td><td>197</td><td>辆</td><td>49.7%</td><td>有报告 101 辆，在录 20 辆</td></tr>
-<tr><td>第二批回访文件</td><td>1763</td><td>2680</td><td>个决策</td><td>65.8%</td><td>暂停新回访</td></tr>
-<tr><td>第二批上相机彩色图</td><td>2629</td><td>2680</td><td>帧</td><td>98.1%</td><td>未齐</td></tr>
-<tr><td>第二批下相机彩色图</td><td>2600</td><td>2680</td><td>帧</td><td>97.0%</td><td>未齐</td></tr></tbody></table></div>
+<tr><td>第二批录制，已有有效整局报告</td><td>99</td><td>197</td><td>辆</td><td>50.3%</td><td>有报告 102 辆，在录 20 辆</td></tr>
+<tr><td>第二批回访文件</td><td>1764</td><td>2697</td><td>个决策</td><td>65.4%</td><td>暂停新回访</td></tr>
+<tr><td>第二批上相机彩色图</td><td>2637</td><td>2697</td><td>帧</td><td>97.8%</td><td>未齐</td></tr>
+<tr><td>第二批下相机彩色图</td><td>2627</td><td>2697</td><td>帧</td><td>97.4%</td><td>未齐</td></tr></tbody></table></div>
 </section>
 <!-- snapshot:end -->
 <details id="previous"><summary>历史汇报 · 12 月 20 日复核前的快照，旧指标已停用</summary>
