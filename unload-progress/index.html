@@ -199,10 +199,10 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 19:50 UTC</time></header>
+<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 19:56 UTC</time></header>
 <h2 id="work-title">重训进展与卸货表现</h2>
 <p class="wp-lead">同一货堆能多送达几箱、少带倒几箱？四档 80 辆车尚无重训后的对照结果。下方 6 辆仅供排查旧模型。</p>
-<section id="current-study"><h3>三项调整进展</h3><ol class="wp-steps"><li><b>重复空抓</b><div><strong>抬高 10 毫米，单次多送达 1 箱</strong><small>同一新观测下，首次密封从 2 个吸嘴增至 9 个。两边都没有新增旁箱倒塌。整车收益待验。</small><details><summary>停机原因与复验范围</summary><p>一辆调试车连续两次未吸住，下一步无可选动作。近似重建中，模型判为受压的 50 个箱面里，46 个上方有箱，1 个上方未见箱子，3 个对应不清。未见承压的那一处仍缺吸具空间，底盘也没有足够的前移余量。按 3 辆车的轨迹反算，25 次未密封中，23 次最多只有 2 个吸嘴符合接触条件。36 次成功放货时，每次至少有 4 个。历史指令未能精确复现。</p></details></div></li><li><b>同一货堆换动作</b><div><strong>新试验通过 2 / 6 组</strong><small>原动作与备选动作各送达 1 箱，均未新增旁箱倒塌。已入训 0 组。</small><details><summary>四档覆盖与复现进度</summary><p>隔离 2 组，待验 2 组。未执行或复现未通过的记录单独隔离。通过组中换箱 1 组，同箱换抓法 1 组。0 至 3 档各通过 1、0、1、0 组。等时静置已通过 1 / 4 次，覆盖 0 / 2 组完整对照。两处历史失配，首轮复现原动作 1 处。另一次补试配对通过，单独留档。另补四档各 3 辆，已启动 3 辆，配对通过 0 组，入训 0 组。</p></details></div></li><li><b>短拉与完整搬运</b><div><strong>V6 训练中，1 / 20 轮</strong><small>完整搬运带倒旁箱的 11 次动作中，短拉有 10 次没出现倒塌。两段风险已分开训练。</small><details><summary>第二批数据与训练检查</summary><p>小批量采样和梯度检查通过。在另两辆训练车上更新一步后，训练池内 6 组对照中，共享输出排对 4 组，分时段排对 4 组。另查第二批 108 辆的 2,182 次对齐动作，7 次带倒旁箱，短拉没观察到其中 7 次。正式重训沿用已有训练集。上面的单步对照只验证代码和排序。</p></details></div></li></ol><p class="wp-note">单次动作和整车评测分开统计。历史复查单独列出，隔离的动作不计抓取失败。</p></section>
+<section id="current-study"><h3>三项调整进展</h3><ol class="wp-steps"><li><b>重复空抓</b><div><strong>抬高 10 毫米，单次多送达 1 箱</strong><small>同一新观测下，首次密封从 2 个吸嘴增至 9 个。两边都没有新增旁箱倒塌。整车收益待验。</small><details><summary>停机原因与复验范围</summary><p>一辆调试车连续两次未吸住，下一步无可选动作。近似重建中，模型判为受压的 50 个箱面里，46 个上方有箱，1 个上方未见箱子，3 个对应不清。未见承压的那一处仍缺吸具空间，底盘也没有足够的前移余量。按 3 辆车的轨迹反算，25 次未密封中，23 次最多只有 2 个吸嘴符合接触条件。36 次成功放货时，每次至少有 4 个。历史指令未能精确复现。已有 2 辆调试车记录了原版和调整版的整车试跑数据。</p></details></div></li><li><b>同一货堆换动作</b><div><strong>新试验通过 2 / 6 组</strong><small>原动作与备选动作各送达 1 箱，均未新增旁箱倒塌。已入训 0 组。</small><details><summary>四档覆盖与复现进度</summary><p>隔离 3 组，待验 1 组。未执行或复现未通过的记录单独隔离。通过组中换箱 1 组，同箱换抓法 1 组。0 至 3 档各通过 1、0、1、0 组。等时静置已通过 2 / 4 次，覆盖 0 / 2 组完整对照。两处历史失配，首轮复现原动作 1 处。另一次补试配对通过，单独留档。另补四档各 3 辆，已启动 4 辆，配对通过 1 组，入训 0 组。补试按 0 至 3 档依次通过 0、0、0、1 组。补试通过组中，原动作送达 1 箱，备选送达 0 箱，旁箱新增倒塌分别为 0 和 0 箱。</p></details></div></li><li><b>短拉与完整搬运</b><div><strong>V6 训练中，1 / 20 轮</strong><small>完整搬运带倒旁箱的 11 次动作中，短拉有 10 次没出现倒塌。两段风险已分开训练。</small><details><summary>第二批数据与训练检查</summary><p>小批量采样和梯度检查通过。在另两辆训练车上更新一步后，训练池内 6 组对照中，共享输出排对 4 组，分时段排对 4 组。另查第二批 108 辆的 2,182 次对齐动作，7 次带倒旁箱，短拉没观察到其中 7 次。正式重训沿用已有训练集。上面的单步对照只验证代码和排序。</p></details></div></li></ol><p class="wp-note">单次动作和整车评测分开统计。历史复查单独列出，隔离的动作不计抓取失败。</p></section>
 <nav aria-label="进度导航"><a href="#stages">整体进度</a><a href="#risk-v5">V5 风险修正</a><a href="#offline">V4 对照</a><a href="#counterfactual">整机对照</a>
 <a href="#matched">送达对比</a><a href="#decision-effects">风险扣分</a><a href="#priorities">当前瓶颈</a><a href="#snapshot">逐局明细</a></nav>
 <section id="stages">
@@ -212,8 +212,8 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <small>首批训练 79 个场景，离线验证 21 个场景。</small></div></li>
 <li><b>复核失败原因</b><div>12 月 20 日复核 158 条未送达记录，隔离 18 条，保留 140 条。</div></li>
 <li><b>整机反事实对照</b><div>10 / 22 组通过，隔离 10 组，待核 2 组<small>同一存档下重跑原动作和备选动作。此处为前四批回放去重结果。</small><details><summary>新增批次分布 · 20 / 34 辆已开始，9 组通过</summary><table aria-label="新增整机回放按难度分布"><thead><tr><th scope="col">难度</th><th scope="col">计划</th><th scope="col">通过</th><th scope="col">隔离</th><th scope="col">待核</th><th scope="col">未开始</th></tr></thead><tbody><tr><th scope="row">0 档</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">1 档</th><td>8</td><td>3</td><td>2</td><td>1</td><td>2</td></tr><tr><th scope="row">2 档</th><td>18</td><td>2</td><td>4</td><td>1</td><td>11</td></tr><tr><th scope="row">3 档</th><td>7</td><td>3</td><td>3</td><td>0</td><td>1</td></tr></tbody></table><small>每辆训练车只选一个存档。待核包括正在回放或等待复核的组。隔离表示对照证据不足，不能算作抓取失败。</small></details></div></li>
-<li><b>V4 对照重训</b><div>13 / 20 轮，已有训练记录<small>12 月 20 日启动的重训使用更正后的既有数据，新增整机对照入训 0 组。</small></div></li>
-<li><b>V5 风险重训</b><div>6 / 20 轮，已核实采样。本次仅修改风险计数及评测口径，送达标签不变。</div></li>
+<li><b>V4 对照重训</b><div>14 / 20 轮，已有训练记录<small>12 月 20 日启动的重训使用更正后的既有数据，新增整机对照入训 0 组。</small></div></li>
+<li><b>V5 风险重训</b><div>7 / 20 轮，已核实采样。本次仅修改风险计数及评测口径，送达标签不变。</div></li>
 <li><b>正式评测</b><div>同批 80 辆车，四档各 20 辆，对比自研、规则和真值参考。下方 6 辆调试车也在这份名单内。</div></li>
 </ol>
 <details><summary>原版训练与旧模型复评</summary>
@@ -226,7 +226,7 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <p><strong>完整执行中发生事件的动作数</strong>　原口径 → 仅其他箱子</p>
 <table aria-label="含目标箱与排除目标箱后的动作数"><thead><tr><th scope="col">数据范围</th><th scope="col">新增扰动</th><th scope="col">新增倒塌</th></tr></thead><tbody><tr><th scope="row">训练<small>1,939 次</small></th><td>91 → <strong>18</strong></td><td>87 → <strong>9</strong></td></tr><tr><th scope="row">验证<small>426 次</small></th><td>28 → <strong>3</strong></td><td>27 → <strong>2</strong></td></tr></tbody></table>
 <p class="wp-note">同一动作即使影响多箱，在上表每列只算一次。训练用的是实际受影响的非目标箱数量。两列可以重叠。</p>
-<p><strong>新标签重训</strong>　6 / 20 轮（已核实采样）。第 6 轮送达 AUC 为 <strong>0.854</strong>，验证时关闭货物清单输入。 验证集中仅 3 次涉及其他箱子扰动、2 次涉及其他箱子倒塌。两项风险不报告 AUC。</p>
+<p><strong>新标签重训</strong>　7 / 20 轮（已核实采样）。第 6 轮送达 AUC 为 <strong>0.854</strong>，验证时关闭货物清单输入。 验证集中仅 3 次涉及其他箱子扰动、2 次涉及其他箱子倒塌。两项风险不报告 AUC。</p>
 <details><summary>短程试拉与回访的标签复核</summary>
 <table aria-label="含目标箱与排除目标箱后的动作数"><thead><tr><th scope="col">数据范围</th><th scope="col">新增扰动</th><th scope="col">新增倒塌</th></tr></thead><tbody><tr><th scope="row">规划试拉 · 训练<small>8,706 次</small></th><td>49 → <strong>40</strong></td><td>45 → <strong>19</strong></td></tr><tr><th scope="row">规划试拉 · 验证<small>1,718 次</small></th><td>1 → <strong>1</strong></td><td>0 → <strong>0</strong></td></tr><tr><th scope="row">回访试拉 · 训练<small>13,179 次</small></th><td>9023 → <strong>8690</strong></td><td>5953 → <strong>5953</strong></td></tr><tr><th scope="row">回访试拉 · 验证<small>3,053 次</small></th><td>1820 → <strong>1784</strong></td><td>1186 → <strong>1176</strong></td></tr></tbody></table>
 <p class="wp-note">覆盖 2,880 个决策，合计 29,021 条可见动作，已合并上下相机。规则拒绝和未对齐的执行结果不进入相应监督。回访试拉假设已经吸住，只反映短程后果。新增整机配对未加入本次训练。</p></details>
@@ -496,11 +496,11 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <tr><td>V4 原训练流程，按完成的轮次统计</td><td>20</td><td>20</td><td>轮</td><td>100.0%</td><td>跑完</td></tr>
 <tr><td>完整机器人回放，按存档统计通过的对照</td><td>10</td><td>22</td><td>组</td><td>45.5%</td><td>隔离 10 组，待核 2 组</td></tr>
 <tr><td>更正口径复评，有效完整执行</td><td>426</td><td>—</td><td>次</td><td>—</td><td>已复评</td></tr>
-<tr><td>更正训练器，按完成的轮次统计</td><td>13</td><td>20</td><td>轮</td><td>65.0%</td><td>已有训练记录</td></tr>
+<tr><td>更正训练器，按完成的轮次统计</td><td>14</td><td>20</td><td>轮</td><td>70.0%</td><td>已有训练记录</td></tr>
 <tr><td>第二批录制，已有有效整局报告</td><td>114</td><td>197</td><td>辆</td><td>57.9%</td><td>有报告 117 辆，在录 20 辆</td></tr>
-<tr><td>第二批回访文件</td><td>1783</td><td>3286</td><td>个决策</td><td>54.3%</td><td>暂停新回访</td></tr>
-<tr><td>第二批上相机彩色图</td><td>3220</td><td>3286</td><td>帧</td><td>98.0%</td><td>未齐</td></tr>
-<tr><td>第二批下相机彩色图</td><td>3204</td><td>3286</td><td>帧</td><td>97.5%</td><td>未齐</td></tr></tbody></table></div>
+<tr><td>第二批回访文件</td><td>1783</td><td>3299</td><td>个决策</td><td>54.0%</td><td>暂停新回访</td></tr>
+<tr><td>第二批上相机彩色图</td><td>3235</td><td>3299</td><td>帧</td><td>98.1%</td><td>未齐</td></tr>
+<tr><td>第二批下相机彩色图</td><td>3224</td><td>3299</td><td>帧</td><td>97.7%</td><td>未齐</td></tr></tbody></table></div>
 </section>
 <!-- snapshot:end -->
 </details>
