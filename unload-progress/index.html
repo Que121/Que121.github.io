@@ -199,7 +199,7 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 18:13 UTC</time></header>
+<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 18:14 UTC</time></header>
 <h2 id="work-title">重训进展与卸货表现</h2>
 <p class="wp-lead">同批 80 辆车的正式评测尚无结果。下方 6 辆车使用旧模型验证执行器，不能据此判断重训效果。</p>
 <p style="background:var(--soft);padding:12px 16px;border-left:3px solid var(--accent)"><strong>货堆风险仍需单独验证。</strong> 426 次验证动作中，只有 2 次记录到目标箱以外的箱子倒塌。现有数据不足以判定风险扣分能否保护周围货物。</p>
@@ -222,8 +222,9 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <section id="offline">
 <h3>离线验证 · 动作后果预测</h3>
 <p>同一批 <strong>426 次完整执行</strong>，其中 18 次未送达。两次评估均关闭货物清单输入。表中只显示已经核对过逐动作记录的轮次。</p>
-<table aria-label="原版与更正重训的离线 ROC AUC"><thead><tr><th scope="col">事件</th><th scope="col">原版<br>第 20 轮</th><th scope="col">重训<br>第 2 轮</th><th scope="col">变化</th></tr></thead><tbody><tr><th scope="row">送达<small>408 次</small></th><td>0.791</td><td><strong>0.801</strong></td><td style="color:var(--teal)">+0.010</td></tr><tr><th scope="row">扰动<small>28 次</small></th><td>0.578</td><td><strong>0.549</strong></td><td style="color:var(--sub)">-0.029</td></tr><tr><th scope="row">倒塌<small>27 次</small></th><td>0.600</td><td><strong>0.494</strong></td><td style="color:var(--sub)">-0.107</td></tr></tbody></table>
+<table aria-label="原版与更正重训的离线 ROC AUC"><thead><tr><th scope="col">事件</th><th scope="col">原版<br>第 20 轮</th><th scope="col">重训<br>第 4 轮</th><th scope="col">变化</th></tr></thead><tbody><tr><th scope="row">送达<small>408 次</small></th><td>0.791</td><td><strong>0.863</strong></td><td style="color:var(--teal)">+0.072</td></tr><tr><th scope="row">扰动<small>28 次</small></th><td>0.578</td><td><strong>0.611</strong></td><td style="color:var(--teal)">+0.033</td></tr><tr><th scope="row">倒塌<small>27 次</small></th><td>0.600</td><td><strong>0.559</strong></td><td style="color:var(--sub)">-0.041</td></tr></tbody></table>
 <p class="wp-note">ROC AUC 衡量模型把发生该事件的动作排在未发生动作之前的能力。0.5 约等于随机排序，1 表示完全分开。变化按未取整的数值计算。这里的 AUC 不能当作卸货成功率。</p>
+<h4>更正重训各轮表现</h4><table aria-label="重训历次离线评估"><thead><tr><th scope="col">轮次</th><th scope="col">送达</th><th scope="col">扰动</th><th scope="col">倒塌</th></tr></thead><tbody><tr><th scope="row">第 2 轮</th><td>0.801<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:80.11%;height:100%;background:var(--accent)"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td><td>0.549<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:54.89%;height:100%;background:var(--teal)"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td><td>0.494<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:49.35%;height:100%;background:#9170ce"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td></tr><tr><th scope="row">第 4 轮</th><td>0.863<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:86.26%;height:100%;background:var(--accent)"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td><td>0.611<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:61.11%;height:100%;background:var(--teal)"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td><td>0.559<div aria-hidden="true" style="position:relative;overflow:hidden;margin:3px 0 1px;height:6px;border-radius:2px;background:var(--line)"><div style="width:55.89%;height:100%;background:#9170ce"></div><i style="position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--fg)"></i></div></td></tr></tbody></table><p class="wp-note">各条形的范围均为 0 至 1，竖线标出随机排序的基准 0.5。只列同一批动作、标签一致且能复算的轮次。</p>
 
 <h4>受影响的箱子</h4>
 <p>在 27 次出现倒塌的动作中，<strong>25 次只涉及目标箱，2 次涉及其他箱子</strong>。当前标签把两种情况合并，难以单独评价模型能否识别周围货堆的风险。</p>
@@ -484,9 +485,9 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <tr><td>更正口径复评，有效完整执行</td><td>426</td><td>—</td><td>次</td><td>—</td><td>已复评</td></tr>
 <tr><td>更正训练器，按完成的轮次统计</td><td>4</td><td>20</td><td>轮</td><td>20.0%</td><td>已有训练记录</td></tr>
 <tr><td>第二批录制，已有有效整局报告</td><td>108</td><td>197</td><td>辆</td><td>54.8%</td><td>有报告 111 辆，在录 20 辆</td></tr>
-<tr><td>第二批回访文件</td><td>1783</td><td>3041</td><td>个决策</td><td>58.6%</td><td>暂停新回访</td></tr>
-<tr><td>第二批上相机彩色图</td><td>2976</td><td>3041</td><td>帧</td><td>97.9%</td><td>未齐</td></tr>
-<tr><td>第二批下相机彩色图</td><td>2948</td><td>3041</td><td>帧</td><td>96.9%</td><td>未齐</td></tr></tbody></table></div>
+<tr><td>第二批回访文件</td><td>1783</td><td>3046</td><td>个决策</td><td>58.5%</td><td>暂停新回访</td></tr>
+<tr><td>第二批上相机彩色图</td><td>2976</td><td>3046</td><td>帧</td><td>97.7%</td><td>未齐</td></tr>
+<tr><td>第二批下相机彩色图</td><td>2954</td><td>3046</td><td>帧</td><td>97.0%</td><td>未齐</td></tr></tbody></table></div>
 </section>
 <!-- snapshot:end -->
 </details>
