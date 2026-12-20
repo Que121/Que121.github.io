@@ -199,27 +199,27 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 17:40 UTC</time></header>
-<h2 id="work-title">重训后，机器人能多卸多少箱？</h2>
+<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-20 17:57 UTC</time></header>
+<h2 id="work-title">重训后，卸货表现提升了吗？</h2>
 <p class="wp-lead">还无法判断。本页尚无同批 <strong>80 辆车</strong>的配对结果。下方对比只反映执行器的局部表现。</p>
 <nav aria-label="进度导航"><a href="#stages">整体进度</a><a href="#distribution">场景分布</a>
 <a href="#matched">送达对比</a><a href="#priorities">当前瓶颈</a><a href="#snapshot">逐局明细</a></nav>
 <section id="stages">
 <h3>整体进度</h3>
 <ol class="wp-steps">
-<li><b>采集数据</b><div>有效报告　首批 98 / 103 辆，第二批 105 / 197 辆
+<li><b>采集数据</b><div>有效报告　首批 98 / 103 辆，第二批 107 / 197 辆
 <small>首批训练 79 个场景，离线验证 21 个场景。</small></div></li>
 <li><b>复核失败原因</b><div>12 月 20 日复核 158 条未送达记录，隔离 18 条，保留 140 条。</div></li>
-<li><b>整机反事实对照</b><div>1 / 6 组通过，隔离 3 组，待核 2 组<small>从同一存档换动作重跑。通过对照后，还要确认数据是否用于训练。</small></div></li>
-<li><b>更正后重训</b><div>完成轮次待核实，计划 20 轮</div></li>
-<li><b>正式评测</b><div>目标是让各方法在同一批 80 辆独立测试车上，按难度分档比较整车表现。</div></li>
+<li><b>整机反事实对照</b><div>3 / 10 组通过，隔离 5 组，待核 2 组<small>从同一存档换动作重跑。这里按不同存档累计，只有通过核验的配对可用于分析。</small><small>其中，12 月 20 日新增批次计划回放 34 辆训练车，0 至 3 档分别为 1、8、18、7 辆。已开始 8 辆，2 组通过，4 组隔离，2 组待核。</small></div></li>
+<li><b>更正后重训</b><div>2 / 20 轮，已有训练记录<small>12 月 20 日启动的重训使用更正后的既有数据，新增整机对照入训 0 组。</small></div></li>
+<li><b>正式评测</b><div>同批 80 辆车，四档各 20 辆，对比自研、规则和真值参考。下方 6 辆调试车也在这份名单内。</div></li>
 </ol>
 <details><summary>原版训练与旧模型复评</summary>
-<p>原版 V4 已记录 20 / 20 轮（跑完）。旧模型按更正后的标签复评，已核实 426 次完整执行。两项均不计入重训进度。</p></details>
+<p>原版 V4 已记录 20 / 20 轮（跑完）。原版第 4 轮按更正标签复评了 426 次完整执行。第 20 轮也已完成复评，两轮结果分开统计。</p></details>
 </section>
 <section id="distribution">
 <h3>局部验证覆盖了哪些场景？</h3>
-<p>固定选取 <strong>6 个场景</strong>，共 14 局。13 局有效完成，1 局在跑。</p>
+<p>托叉和补压测试固定使用 <strong>6 个场景</strong>，共 14 局。13 局有效完成，0 局作废，1 局在跑。</p>
 <div class="wp-split">
 <div><h4>各难度档的场景数与占比</h4><ul class="wp-tiers"><li><span>0 档</span><span class="wp-track" aria-hidden="true"><i style="width:50.0%"></i></span><b>3 个 · 50%</b></li><li><span>1 档</span><span class="wp-track" aria-hidden="true"><i style="width:50.0%"></i></span><b>3 个 · 50%</b></li><li><span>2 档</span><span class="wp-track" aria-hidden="true"><i style="width:0.0%"></i></span><b>0 个 · 0%</b></li><li><span>3 档</span><span class="wp-track" aria-hidden="true"><i style="width:0.0%"></i></span><b>0 个 · 0%</b></li></ul></div>
 <div><h4>按方法看局数</h4><table><thead><tr><th scope="col">方法</th>
@@ -228,10 +228,10 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <p class="wp-note">一辆车的装载布局算一个场景。换方法再跑只增加局数。<strong>2、3 档没有纳入这批局部验证。</strong></p>
 </section>
 <section id="matched"><h3>同一场景下，谁送达的箱子更多？</h3>
-<p><b>5</b> 个场景可比，按送达箱数计算，<b>自研领先 2 场，持平 1 场，规则领先 2 场</b>。</p><table><thead><tr><th scope="col">场景</th><th scope="col">自研</th><th scope="col">规则</th><th scope="col">自研 − 规则</th></tr></thead><tbody><tr><th scope="row">0 档 · 1000100</th><td>27</td><td>26</td><td class="wp-gain">+1</td></tr><tr><th scope="row">0 档 · 1000113</th><td>29</td><td>36</td><td class="wp-loss">-7</td></tr><tr><th scope="row">0 档 · 1000124</th><td>19</td><td>19</td><td class="wp-even">持平</td></tr><tr><th scope="row">1 档 · 1000104</th><td>8</td><td>5</td><td class="wp-gain">+3</td></tr><tr><th scope="row">1 档 · 1000109</th><td>20</td><td>23</td><td class="wp-loss">-3</td></tr></tbody></table><p class="wp-note">只比较双方都通过整局审核的送达箱数。各局开抓次数可能不同，不能据此判断效率。</p></section>
+<p><b>5</b> 个场景可比，按送达箱数计算，<b>自研领先 2 场，持平 1 场，规则领先 2 场</b>。</p><table><thead><tr><th scope="col">配对指标</th><th scope="col">自研</th><th scope="col">规则</th></tr></thead><tbody><tr><th scope="row">配对送达总数</th><td>103 箱</td><td>109 箱</td></tr><tr><th scope="row">40 箱任务完成度</th><td>103 / 200（51.5%）</td><td>109 / 200（54.5%）</td></tr><tr><th scope="row">整车送达率</th><td>103 / 2,198（4.69%）</td><td>109 / 2,198（4.96%）</td></tr><tr><th scope="row">提前停止</th><td>5 / 5 辆</td><td>5 / 5 辆</td></tr></tbody></table><p class="wp-note">按箱合计。任务完成度按每车 40 箱计算，整车送达率按车上实际箱数计算。提前停止指机器人判断已无可抓箱。未核实的值显示为横线。</p><details><summary>逐车对比 · 送达箱数、任务完成度、整车送达率</summary><table><thead><tr><th scope="col">场景</th><th scope="col">自研</th><th scope="col">规则</th><th scope="col">差值（箱）</th></tr></thead><tbody><tr><th scope="row">0 档 · 1000100</th><td>27 箱<small>67.5%<br>11.84%</small></td><td>26 箱<small>65.0%<br>11.40%</small></td><td class="wp-gain">+1</td></tr><tr><th scope="row">0 档 · 1000113</th><td>29 箱<small>72.5%<br>12.08%</small></td><td>36 箱<small>90.0%<br>15.00%</small></td><td class="wp-loss">-7</td></tr><tr><th scope="row">0 档 · 1000124</th><td>19 箱<small>47.5%<br>6.88%</small></td><td>19 箱<small>47.5%<br>6.88%</small></td><td class="wp-even">持平</td></tr><tr><th scope="row">1 档 · 1000104</th><td>8 箱<small>20.0%<br>0.98%</small></td><td>5 箱<small>12.5%<br>0.61%</small></td><td class="wp-gain">+3</td></tr><tr><th scope="row">1 档 · 1000109</th><td>20 箱<small>50.0%<br>3.15%</small></td><td>23 箱<small>57.5%<br>3.62%</small></td><td class="wp-loss">-3</td></tr></tbody></table><p class="wp-note">只比较双方都通过整局审核的送达箱数。差值为自研减规则。开抓次数可能不同，不能据此判断效率。</p></details></section>
 <section id="priorities"><h3>当前瓶颈与下一步</h3>
-<ul><li><b>扩大覆盖。</b>托叉和补压测试只覆盖固定布局。应增加不同装载布局，优先补充 2 档，再检查四档是否都有足够的独立车辆。</li>
-<li><b>核实训练数据。</b>逐组确认哪些整机对照进入了更正后的训练，再用独立车辆比较送达、掉箱、倒塌和提前停止情况。</li></ul>
+<ul><li><b>扩大覆盖。</b>优先在 2、3 档补做同车闭环。单次动作回放只能回答换动作会怎样，无法给出整车成绩。</li>
+<li><b>核实动作匹配。</b>原动作复现不了的存档要单独检查。新配对通过核验后，仍需单独记录加载、抽样和训练结果。</li></ul>
 </section><footer><a href="#issues">问题与处理方案</a><a href="review-20261220/">复核独立页</a><a href="#previous">历史汇报</a></footer></section>
 <!-- progress:end -->
 <details class="wp-ref"><summary>12 月 20 日复核 · 失败分析与指标更正</summary>
@@ -429,7 +429,7 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <tr><td>规则</td><td>0 档 · 1000100</td><td>跑完</td><td>26</td><td>31</td><td>5</td><td>64</td><td>5</td><td>3</td><td>通过</td></tr>
 <tr><td>规则</td><td>0 档 · 1000113</td><td>跑完</td><td>36</td><td>40</td><td>4</td><td>73</td><td>4</td><td>2</td><td>通过</td></tr>
 <tr><td>规则</td><td>0 档 · 1000124</td><td>跑完</td><td>19</td><td>23</td><td>1</td><td>19</td><td>1</td><td>1</td><td>通过</td></tr>
-<tr><td>规则</td><td>1 档 · 1000101</td><td>在跑</td><td>—</td><td>—</td><td>5</td><td>27</td><td>5</td><td>5</td><td>—</td></tr>
+<tr><td>规则</td><td>1 档 · 1000101</td><td>在跑</td><td>—</td><td>—</td><td>5</td><td>28</td><td>5</td><td>5</td><td>—</td></tr>
 <tr><td>规则</td><td>1 档 · 1000104</td><td>跑完</td><td>5</td><td>13</td><td>1</td><td>15</td><td>2</td><td>1</td><td>通过</td></tr>
 <tr><td>规则</td><td>1 档 · 1000109</td><td>跑完</td><td>23</td><td>41</td><td>0</td><td>14</td><td>0</td><td>2</td><td>通过</td></tr>
 <tr><td>参考</td><td>0 档 · 1000100</td><td>跑完</td><td>18</td><td>20</td><td>1</td><td>27</td><td>1</td><td>2</td><td>通过</td></tr>
@@ -445,13 +445,13 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <tr><td>训练划分，合并上、下相机</td><td>2339</td><td>—</td><td>个决策</td><td>—</td><td>79 个场景</td></tr>
 <tr><td>验证划分，合并上、下相机</td><td>541</td><td>—</td><td>个决策</td><td>—</td><td>21 个场景</td></tr>
 <tr><td>V4 原训练流程，按完成的轮次统计</td><td>20</td><td>20</td><td>轮</td><td>100.0%</td><td>跑完</td></tr>
-<tr><td>完整机器人回放，按存档统计通过的对照</td><td>1</td><td>6</td><td>组</td><td>16.7%</td><td>隔离 3 组，待核 2 组</td></tr>
+<tr><td>完整机器人回放，按存档统计通过的对照</td><td>3</td><td>10</td><td>组</td><td>30.0%</td><td>隔离 5 组，待核 2 组</td></tr>
 <tr><td>更正口径复评，有效完整执行</td><td>426</td><td>—</td><td>次</td><td>—</td><td>已复评</td></tr>
-<tr><td>更正训练器，按完成的轮次统计</td><td>—</td><td>20</td><td>轮</td><td>—</td><td>待核</td></tr>
-<tr><td>第二批录制，已有有效整局报告</td><td>105</td><td>197</td><td>辆</td><td>53.3%</td><td>有报告 108 辆，在录 20 辆</td></tr>
-<tr><td>第二批回访文件</td><td>1783</td><td>2955</td><td>个决策</td><td>60.3%</td><td>暂停新回访</td></tr>
-<tr><td>第二批上相机彩色图</td><td>2888</td><td>2955</td><td>帧</td><td>97.7%</td><td>未齐</td></tr>
-<tr><td>第二批下相机彩色图</td><td>2883</td><td>2955</td><td>帧</td><td>97.6%</td><td>未齐</td></tr></tbody></table></div>
+<tr><td>更正训练器，按完成的轮次统计</td><td>2</td><td>20</td><td>轮</td><td>10.0%</td><td>已有训练记录</td></tr>
+<tr><td>第二批录制，已有有效整局报告</td><td>107</td><td>197</td><td>辆</td><td>54.3%</td><td>有报告 110 辆，在录 20 辆</td></tr>
+<tr><td>第二批回访文件</td><td>1783</td><td>2998</td><td>个决策</td><td>59.5%</td><td>暂停新回访</td></tr>
+<tr><td>第二批上相机彩色图</td><td>2905</td><td>2998</td><td>帧</td><td>96.9%</td><td>未齐</td></tr>
+<tr><td>第二批下相机彩色图</td><td>2922</td><td>2998</td><td>帧</td><td>97.5%</td><td>未齐</td></tr></tbody></table></div>
 </section>
 <!-- snapshot:end -->
 </details>
