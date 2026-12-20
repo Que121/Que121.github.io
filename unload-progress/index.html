@@ -28,14 +28,14 @@ table.rep td { white-space: normal; min-width: 7em; vertical-align: top; font-si
 ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.log b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
 </style></head><body><main>
 <h1>卸货实验进度</h1>
-<p class="when">更新于 12-20 09:24（美东时间），查进度时更新。</p>
+<p class="when">更新于 12-20 09:32（美东时间），查进度时更新。</p>
 <p class="lede"><b>今天的三件修法验证：跑完 0 / 14 局，在跑 14。新模型：在训。</b></p>
-<h2>最新汇报（12-20 09:24 美东）</h2>
+<h2>最新汇报（12-20 09:32 美东）</h2>
 <div class="wrap"><table class="rep"><thead><tr><th>工作项目</th><th>当前进度</th><th>已确认的问题</th><th>原因及证据</th><th>修复方案</th><th>验证结果</th><th>预计完成时间</th></tr></thead><tbody>
 <tr><td>托叉箱底（修法 A）+ 顶面再压（B1）</td><td>验证中：我们、规则各 6 辆车，07:54 起</td><td>托叉去的箱底比真实高 5 mm 以上就失败（0 + 1 档 95 次，放上 0 次）；掉在地上的箱子顶面没吸上 13 次</td><td>闭环默认的箱底修正让“去高了”变多；顶面只压 3 mm</td><td>关掉箱底修正、托叉往下 10 mm（356 次闭环托叉的成功率套在误差分布上算出，5–15 mm 差别不大）；顶面没吸上就压到手腕感到接触（执行器对前面一直这样做）</td><td>进行中</td><td>约 11:30</td></tr>
 <tr><td>车前地上的箱子：放开升降</td><td>按复查改：t171 的“去过的高度不回去”去掉，改为开过抓就重新评估（树 t172）；先用回放测地上箱子够不够得着，不再整车开局</td><td>33 只掉到车前地上的只捡回 1 只；手臂从站位够不着 45 次</td><td>这个定义里臂座固定 0.651 m；真机有升降（可升 300 mm）</td><td>用户“放”：定义按真机放开 0.651–0.951 m；用户“升降也很慢 规则和底盘一样 取完再动”：先算后抓只按当前高度，抓中锁住、搬运不抬，这一站没得抓先换高度再往前，往前时回最低位</td><td>冒烟 3 版（t168 看货高度不对、t170 旧做法、t171 有回不去的限制）都已停掉归档；回放工具 09:23 起在测第一局</td><td>回放今天上午；6 辆闭环在回放通过后</td></tr>
 <tr><td>参考看货时顶车顶</td><td>验证中：作废的 2 辆，08:05 起</td><td>托叉在看货折叠的途中顶进车顶（69.5 mm、5.3 mm）</td><td>我在 t168 让看货时底盘不再后退，也去掉了原来躲门楣的站位搜索</td><td>树 t169：看货折叠前沿路径查会不会碰车厢图，碰就只转 J1，底盘不动</td><td>进行中（2 局在跑）</td><td>约 11:00</td></tr>
-<tr><td>托叉对底盘 / 皮带 10 mm 报警（复查第 3 条）</td><td>核查中</td><td>报警来自动作守护：候选姿态会顶进去时打这一行，并拒绝这一步</td><td>isaac_env.py 第 1689 行；离线重审计参考 1000124 放货 / 对中 / 转身 11,579 帧：托叉、吸具对底盘和皮带的重叠为 0（报警 34 条，32 条正好 10 mm）</td><td>—</td><td>全阶段 7.2 万帧、再加一局我们的在重算；没核清前不说“没穿模”</td><td>上午</td></tr>
+<tr><td>托叉对底盘 / 皮带 10 mm 报警（复查第 3 条）</td><td>已核清</td><td>报警来自动作守护：候选姿态会顶进去时打这一行，并拒绝这一步；手臂没走到那里</td><td>isaac_env.py 第 1689 行；离线重审计两局所有动作阶段：参考 1000124 共 71,144 帧、我们 1000100 共 52,976 帧，托叉伸出和收起时对底盘、皮带的重叠都是 0（两局报警 34 / 27 条）</td><td>不用改；报警只说明守护拦了几次动作（耗时间，不影响有效性）</td><td>审计的托叉盒、底盘盒和物理仿真的碰撞体出自同一份定义</td><td>已完成</td></tr>
 <tr><td>数据三处错误（动作对应、雷达时刻、状态恢复）</td><td>已修复，第一批全量核对完</td><td>见上次汇报</td><td>—</td><td>—</td><td>独立检查的 220 条：0 条保留；27 个状态恢复：1 个是车厢里的</td><td>已完成</td></tr>
 <tr><td>新模型</td><td>重训 09:1x 开始（只差修正后的数据）</td><td>两处数据错误不是它分数高的原因；箱面位置更准</td><td>—</td><td>用修正后的数据重训，和临时模型对照</td><td>第 0 轮正常（损失 13.57，没有 NaN）</td><td>约 11:30–12:00</td></tr>
 <tr><td>第二批数据</td><td>录制在跑；回访暂停新起（内存让给验证）</td><td>—</td><td>—</td><td>回访用新工具；为修法验证让内存，暂停新起</td><td>录制见下表</td><td>验证完恢复</td></tr>
@@ -50,20 +50,20 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <h2>今天的修法验证</h2>
 <p class="note">三件修法在同样的车上验证（0 档 1000100 / 1000113 / 1000124，1 档 1000101 / 1000104 / 1000109；参考只跑 12-19 作废的 2 辆）：托叉箱底 + 顶面再压 = 关掉箱底修正、托叉往下 10 mm（按 356 次闭环托叉的数据定）、顶面没吸上压到手腕感到接触；放开升降 = 臂座按真机可升 0.651–0.951 m，升降和底盘同一条规则（先算后抓、抓中锁住、这一站没得抓才动，先换高度再往前）；参考看货前查路径 = 看货折叠前先查会不会碰车顶，碰就只转 J1、底盘不动。送上 = 放上皮带的箱数（每车 40 箱）；掉箱跑完前是执行器记的掉落次数，跑完是整局统计。</p>
 <div class="wrap"><table><thead><tr><th>验证</th><th>方法</th><th>车</th><th>状态</th><th class="n">送上</th><th class="n">掉箱</th><th class="n">开抓次数</th><th class="n">底盘动作</th><th class="n">换升降</th><th class="n">往前一步</th><th>有效</th></tr></thead><tbody>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">20</td><td class="n">1</td><td class="n">22</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000113</td><td><span class="pill run">在跑</span></td><td class="n">18</td><td class="n">0</td><td class="n">19</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">13</td><td class="n">3</td><td class="n">17</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000101</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">0</td><td class="n">12</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000104</td><td><span class="pill run">在跑</span></td><td class="n">3</td><td class="n">2</td><td class="n">8</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000109</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">1</td><td class="n">9</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">18</td><td class="n">0</td><td class="n">18</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000113</td><td><span class="pill run">在跑</span></td><td class="n">16</td><td class="n">0</td><td class="n">17</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">18</td><td class="n">3</td><td class="n">22</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000101</td><td><span class="pill run">在跑</span></td><td class="n">9</td><td class="n">0</td><td class="n">13</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000104</td><td><span class="pill run">在跑</span></td><td class="n">2</td><td class="n">3</td><td class="n">8</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000109</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">1</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
-<tr><td>参考看货前查路径</td><td>参考</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">17</td><td class="n">0</td><td class="n">18</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
-<tr><td>参考看货前查路径</td><td>参考</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">13</td><td class="n">0</td><td class="n">14</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">21</td><td class="n">2</td><td class="n">24</td><td class="n">4</td><td class="n">0</td><td class="n">4</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000113</td><td><span class="pill run">在跑</span></td><td class="n">19</td><td class="n">0</td><td class="n">20</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">14</td><td class="n">3</td><td class="n">18</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000101</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">0</td><td class="n">13</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000104</td><td><span class="pill run">在跑</span></td><td class="n">3</td><td class="n">2</td><td class="n">10</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>我们</td><td>1_1000109</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">2</td><td class="n">11</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">18</td><td class="n">0</td><td class="n">19</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000113</td><td><span class="pill run">在跑</span></td><td class="n">18</td><td class="n">0</td><td class="n">19</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">19</td><td class="n">4</td><td class="n">23</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000101</td><td><span class="pill run">在跑</span></td><td class="n">10</td><td class="n">0</td><td class="n">14</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000104</td><td><span class="pill run">在跑</span></td><td class="n">3</td><td class="n">3</td><td class="n">9</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>托叉箱底 + 顶面再压</td><td>规则</td><td>1_1000109</td><td><span class="pill run">在跑</span></td><td class="n">6</td><td class="n">3</td><td class="n">13</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td></tr>
+<tr><td>参考看货前查路径</td><td>参考</td><td>0_1000100</td><td><span class="pill run">在跑</span></td><td class="n">17</td><td class="n">1</td><td class="n">18</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
+<tr><td>参考看货前查路径</td><td>参考</td><td>0_1000124</td><td><span class="pill run">在跑</span></td><td class="n">15</td><td class="n">0</td><td class="n">15</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>—</td></tr>
 </tbody></table></div>
 <h3>参照：12-19 改之前（0 档同 3 辆车，旧执行器的整局记录）</h3>
 <div class="wrap"><table><thead><tr><th>方法</th><th class="n">送上</th><th class="n">每车底盘动作</th><th class="n">其中抓的过程中</th></tr></thead><tbody>
@@ -75,11 +75,11 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <div class="wrap"><table><thead><tr><th>项目</th><th class="n">已完成</th><th class="n">共</th><th>单位</th><th>进度</th><th>状态</th></tr></thead><tbody>
 <tr><td>第一批 103 辆：雷达按决策时刻重算</td><td class="n">3098</td><td class="n">3098</td><td>个决策</td><td><span class="bar"><i style="width:100.0%"></i></span> <span class="pct">100 %</span></td><td><span class="pill ok">完成</span></td></tr>
 <tr><td>第一批修正后的样本（两台相机）</td><td class="n">5798</td><td class="n">5798</td><td>个</td><td><span class="bar"><i style="width:100.0%"></i></span> <span class="pct">100 %</span></td><td><span class="pill ok">完成</span></td></tr>
-<tr><td>第二批 197 辆：无噪声录制（录完）</td><td class="n">96</td><td class="n">197</td><td>辆</td><td><span class="bar"><i style="width:48.7%"></i></span> <span class="pct">49 %</span></td><td><span class="pill run">在录 18 辆</span></td></tr>
-<tr><td>第二批：回访（试拉 + 决策时刻的雷达，新工具）</td><td class="n">84</td><td class="n">96</td><td>辆</td><td><span class="bar"><i style="width:87.5%"></i></span> <span class="pct">88 %</span></td><td><span class="pill ">暂停新起（让内存给修法验证）</span></td></tr>
-<tr><td>第二批：上相机彩色</td><td class="n">2473</td><td class="n">2527</td><td>帧</td><td><span class="bar"><i style="width:97.9%"></i></span> <span class="pct">98 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>第二批：下相机彩色</td><td class="n">2459</td><td class="n">2527</td><td>帧</td><td><span class="bar"><i style="width:97.3%"></i></span> <span class="pct">97 %</span></td><td><span class="pill run">在跑</span></td></tr>
-<tr><td>用修正后的数据重训</td><td class="n">1</td><td class="n">20</td><td>轮</td><td><span class="bar"><i style="width:5.0%"></i></span> <span class="pct">5 %</span></td><td><span class="pill run">在训</span></td></tr>
+<tr><td>第二批 197 辆：无噪声录制（录完）</td><td class="n">97</td><td class="n">197</td><td>辆</td><td><span class="bar"><i style="width:49.2%"></i></span> <span class="pct">49 %</span></td><td><span class="pill run">在录 17 辆</span></td></tr>
+<tr><td>第二批：回访（试拉 + 决策时刻的雷达，新工具）</td><td class="n">84</td><td class="n">97</td><td>辆</td><td><span class="bar"><i style="width:86.6%"></i></span> <span class="pct">87 %</span></td><td><span class="pill ">暂停新起（让内存给修法验证）</span></td></tr>
+<tr><td>第二批：上相机彩色</td><td class="n">2493</td><td class="n">2541</td><td>帧</td><td><span class="bar"><i style="width:98.1%"></i></span> <span class="pct">98 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>第二批：下相机彩色</td><td class="n">2474</td><td class="n">2541</td><td>帧</td><td><span class="bar"><i style="width:97.4%"></i></span> <span class="pct">97 %</span></td><td><span class="pill run">在跑</span></td></tr>
+<tr><td>用修正后的数据重训</td><td class="n">2</td><td class="n">20</td><td>轮</td><td><span class="bar"><i style="width:10.0%"></i></span> <span class="pct">10 %</span></td><td><span class="pill run">在训</span></td></tr>
 </tbody></table></div>
 <h2>世界模型预测得准不准</h2>
 <p class="note">验证用训练没用过的车。分数是 AUC：0.5 等于瞎猜，1 是全对。每格两个数：修正前的验证集（10,087 次试抓）/ 修正后的验证集（9,935 次：雷达换成决策时刻、跨动作的标签屏蔽）。新模型是 12-19 晚用修正前的数据训的临时模型，只打分，没有上车。两个模型在修正前后几乎一样，说明那两处数据错误不是新模型分数高的原因。</p>
@@ -90,6 +90,7 @@ ul.log { padding-left: 1.2em; margin: 6px 0; } ul.log li { margin: 4px 0; } ul.l
 <tr><td>哪些箱子会被带塌</td><td class="n">0.805 / 0.806</td><td class="n">0.991 / 0.991</td></tr>
 </tbody></table></div>
 <h2>记录</h2><ul class="log">
+<li><b>12-20 09:31</b>托叉对底盘 / 皮带 10 mm 报警核清：两局所有动作阶段共 12.4 万帧离线重审计，托叉和吸具对底盘、皮带的重叠都是 0；报警全是动作守护拒绝的候选姿态，手臂没走到那里。</li>
 <li><b>12-20 09:0x–09:2x</b>收到复查意见：停加新的执行器版本，先把在跑的验证跑完；t171“去过的高度不回去”是我多加的限制，改成开过抓就重新评估（t172）；托叉 10 mm 报警是守护拒绝候选姿态，实际走过的放货帧重叠为 0，全量还在算；改用回放测地上箱子，不再整车开局；用修正后的数据开始重训。</li>
 <li><b>12-20 07:3x–09:0x</b>用户“你修”：托叉箱底（关修正 + 往下 10 mm）和顶面再压在 6 辆车上验证；用户“放”“本来就可以升降”：放开臂座升降，再按“升降和底盘一样，取完再动”建树 t171，冒烟中；参考看货顶车顶的修法（t169）在作废的 2 辆上验证。重训按规范暂缓。</li>
 <li><b>12-20 07:23</b>1 档箱底修正对照跑完：开修正时 72 % 的托叉去高了、全部失败，每次托叉放上 28 %；关修正时每次托叉放上 73 %。0 档 + 1 档合计，去高了 5 mm 以上的 95 次托叉一次都没放上。</li>
