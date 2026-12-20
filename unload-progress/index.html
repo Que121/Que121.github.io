@@ -135,6 +135,67 @@ article nav{gap:6px 15px}
 #snapshot h2 {margin-top:22px}
 #snapshot small{display:block;font-size:14px;color:var(--muted);margin:0 0 8px}
 @media(max-width:540px){.live-nav{gap:4px 12px;font-size:14px}.sensors{font-size:14px}}
+
+/* Live SENAD summary. Keep the reviewed analysis and run tables accessible below. */
+#work-progress{--accent:#1858af;--soft:#f2f6fd;--sub:#525d6d;--teal:#106d61;font-variant-numeric:tabular-nums;line-height:1.65}
+@media(prefers-color-scheme:dark){#work-progress{--accent:#92bcff;--soft:#1b2535;--sub:#b3bfce;--teal:#67d6bb}}
+#work-progress :is(section,nav){scroll-margin-top:16px}
+#work-progress header,#work-progress nav,#work-progress footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;font-size:14px}
+#work-progress header{justify-content:space-between;color:var(--sub)}
+#work-progress header span{font-weight:650;color:var(--accent);letter-spacing:.06em}
+#work-title{font-size:clamp(23px,4vw,31px);margin:8px 0;line-height:1.38;letter-spacing:-.02em}
+#work-progress p{margin:6px 0 12px;text-wrap:pretty}
+#work-progress .wp-lead{font-size:17px}
+#work-progress nav{padding:6px 0 14px;border-bottom:1px solid var(--line)}
+#work-progress a{color:var(--accent);text-decoration:none;font-weight:550}
+#work-progress a:hover{text-decoration:underline}
+#work-progress h3{margin:23px 0 8px;font-size:20px;line-height:1.45}
+#work-progress h4{font-size:15px;margin:0 0 8px}
+#work-progress .wp-steps{padding:0;margin:0;list-style:none;counter-reset:phase}
+#work-progress .wp-steps li{display:grid;grid-template-columns:1.6rem 8em 1fr;column-gap:12px;align-items:baseline;padding:11px 0;counter-increment:phase;border-bottom:1px solid var(--line)}
+#work-progress .wp-steps li:before{content:counter(phase,decimal-leading-zero);font-size:14px;color:var(--accent);font-weight:650}
+#work-progress :is(small,.wp-note){color:var(--sub);display:block;font-size:14px;margin:3px 0 0}
+#work-progress .wp-note{margin-top:10px}
+#work-progress .wp-note strong{color:var(--fg)}
+#work-progress details{border:0;margin:0;font-size:14px}
+#work-progress summary{padding:9px 0;color:var(--accent)}
+#work-progress .wp-split{display:grid;grid-template-columns: .9fr 1.1fr;gap:36px;margin:16px 0 12px}
+#work-progress .wp-tiers{padding:0;list-style:none;margin:0;font-size:15px}
+#work-progress .wp-tiers li{display:grid;grid-template-columns:3.1em 1fr 6.4em;align-items:center;gap:10px;min-height:40px}
+#work-progress .wp-tiers b{text-align:right;font-weight:550}
+#work-progress .wp-track{height:9px;background:var(--line);border-radius:3px;overflow:hidden}
+#work-progress .wp-track i{display:block;height:100%;background:var(--accent)}
+#work-progress table{table-layout:fixed}
+#work-progress :is(td,th){text-align:right;font-size:15px;white-space:normal;padding:7px 12px}
+#work-progress th:first-child{text-align:left}
+#work-progress tbody th{font-weight:500;background:none}
+#work-progress tr:last-child th{border-bottom:0}
+#matched td:last-child{font-weight:600}
+#matched .wp-gain{color:var(--teal)}
+#matched .wp-loss{color:var(--bad)}
+#matched th:first-child{width:36%}
+#priorities{background:var(--soft);padding:16px 20px;border-radius:10px;margin-top:26px}
+#work-progress #priorities h3{margin:0 0 6px;font-size:18px}
+#priorities ul{margin:0;padding:0 0 0 1.2em}
+#priorities li+li{margin-top:6px}
+#work-progress footer{margin:18px 0}
+main>details.wp-ref,main>details#previous{margin-top:0}
+.wp-ref>summary{display:list-item}
+.wp-ref[open]{padding-bottom:22px}
+@media(max-width:720px){
+#work-progress .wp-split{grid-template-columns:1fr;gap:18px}
+#work-progress .wp-tiers li{min-height:32px}
+#work-progress .wp-steps li{grid-template-columns:1.45rem 1fr;column-gap:6px;row-gap:2px}
+#work-progress .wp-steps div{grid-column:2;font-size:15px}
+#work-progress :is(td,th){padding:7px 4px;font-size:14px}
+#matched th:first-child{width:39%}
+#matched th:last-child{width:26%}
+#work-progress h3{font-size:18px}
+#work-progress .wp-lead{font-size:16px}
+#work-progress :is(nav,footer){column-gap:16px}
+#work-progress header{font-size:13px;column-gap:8px}
+#priorities{padding:14px;font-size:15px}
+}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
@@ -173,6 +234,7 @@ article nav{gap:6px 15px}
 <li><b>核实训练数据。</b>逐组确认哪些整机对照进入了更正后的训练，再用独立车辆比较送达、掉箱、倒塌和提前停止情况。</li></ul>
 </section><footer><a href="#issues">问题与处理方案</a><a href="review-20261220/">复核独立页</a><a href="#previous">历史汇报</a></footer></section>
 <!-- progress:end -->
+<details class="wp-ref"><summary>12 月 20 日复核 · 失败分析与指标更正</summary>
 <article id="review-20261220">
 <header class="brief">
 <div class="stamp">2026 年 12 月 20 日　·　仿真复核</div>
@@ -353,6 +415,8 @@ article nav{gap:6px 15px}
 <li><b>模型与感知。</b>固定执行器，分别比较候选排序和箱面输入。最后使用独立测试车辆，按档报告整车送达、掉箱、倒塌和提前停止。</li>
 </ol>
 </article>
+</details>
+<details class="wp-ref"><summary>实验明细 · 逐局结果、采集文件与训练记录</summary>
 <!-- snapshot:start -->
 <section id="snapshot"><h2>本轮实验进度</h2>
 <small>送达和开抓次数只取已通过物理审计的整局报告。底盘动作含首次进车，按轴向移动至少 1 厘米计数。横线表示尚无可用结果。</small>
@@ -390,6 +454,7 @@ article nav{gap:6px 15px}
 <tr><td>第二批下相机彩色图</td><td>2814</td><td>2880</td><td>帧</td><td>97.7%</td><td>未齐</td></tr></tbody></table></div>
 </section>
 <!-- snapshot:end -->
+</details>
 <details id="previous"><summary>历史汇报 · 12 月 20 日复核前的快照，旧指标已停用</summary>
 <p class="when">更新于 12-20 09:32（美东时间），查进度时更新。</p>
 <p class="lede"><b>今天的三件修法验证：跑完 0 / 14 局，在跑 14。新模型：在训。</b></p>
