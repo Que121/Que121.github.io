@@ -120,13 +120,29 @@ article nav{gap:6px 15px}
 #unload-evidence .sep{height:1px;background:var(--border);margin:14px 0}
 @container(max-width:380px){#unload-evidence .grid{gap:5px;grid-template-columns:1fr 68px 1.22fr}}
 
+
+.sensors {border-left:3px solid var(--bar);padding:8px 13px;background:var(--head);font-size:15px}
+.live-nav {display:flex;gap:8px 18px;flex-wrap:wrap;margin:8px 0 20px}
+.live-nav a {text-decoration:none;font-weight:500}
+.live-nav a:hover {text-decoration:underline}
+.live-top {margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.live-top time {color:var(--muted);font-size:14px}
+.live-top p {margin:2px 0}
+#snapshot {scroll-margin-top:14px}
+#snapshot .wrap+details {margin-top:12px}
+#snapshot td,#snapshot th {font-size:14px}
+#snapshot .report th,#snapshot .report td {white-space:normal;min-width:7em}
+#snapshot h2 {margin-top:22px}
+#snapshot small{display:block;font-size:14px;color:var(--muted);margin:0 0 8px}
+@media(max-width:540px){.live-nav{gap:4px 12px;font-size:14px}.sensors{font-size:14px}}
 </style></head><body><main>
 <h1><a href="../">卸货实验进度</a></h1>
 <article id="review-20261220">
 <header class="brief">
 <div class="stamp">2026 年 12 月 20 日　·　仿真复核</div>
 <h2>卸货失败分析与验证范围</h2>
-<p>当前优先处理搬运路径和训练标签。吸具已经吸住纸箱，机器人仍可能因为回撤空间不够、手臂无法到达或避碰保护而放回纸箱。现有对照尚不足以判断传感器和模型选箱各自造成了多少损失。</p>
+<p>当前优先处理搬运路径和训练标签。吸具已经吸住纸箱，机器人仍可能因为回撤空间不够、手臂无法到达或避碰保护而放回纸箱。现有对照尚不足以区分箱面估计与模型选箱各自造成的损失。</p>
+<p class="sensors"><strong>当前仿真配置</strong>　相机和激光雷达均采用无附加噪声设置。遮挡、分辨率和箱面估计误差仍会影响观测。旧录制按采集时的配置解释，重算后的输入单独核对。</p>
 </header>
 <nav aria-label="复核目录"><a href="#issues">问题表</a><a href="#coverage">验证范围</a><a href="#replays">动作回放</a><a href="#scores">指标更正</a><a href="#next">验证顺序</a></nav>
 <figure aria-label="从感知到卸货的执行流程">
@@ -162,7 +178,7 @@ article nav{gap:6px 15px}
 <use href="#sc-camera" transform="translate(0 34)"/>
 <g fill="var(--b)" stroke="none"><circle cx="112" cy="34" r="2"/><circle cx="119" cy="63" r="2"/><circle cx="105" cy="68" r="2"/><circle cx="139" cy="81" r="2"/><circle cx="148" cy="66" r="2"/></g>
 </svg>
-<div><h3>传感器</h3><div>识别箱面和位置</div><span class="tag">误差影响待量化</span></div>
+<div><h3>相机与激光雷达</h3><div>无附加噪声</div><span class="tag">感知误差待量化</span></div>
 </div>
 <svg class="pipe" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
 <defs><marker id="sc-head" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
@@ -228,7 +244,7 @@ article nav{gap:6px 15px}
 <tr><th>升降调度</th><td>同一站位下，吸取尝试次数变化会清空已尝试的高度。起吸失败时箱堆可能没有改变。</td><td>按箱堆和可达目标的实际变化决定是否重试。记录空载升降次数和额外用时，核实是否发生反复升降。</td></tr>
 <tr><th>训练数据</th><td>短程试拉只覆盖部分动作。140 次未送达中，134 次试拉没有异常标记。</td><td>送达只用完整执行结果。规则拒绝、预抓拦停和试拉中掉落分别记录。</td></tr>
 <tr><th>端到端模型</th><td>离线送达预测有一定区分度，尚不清楚模型有多少次错过了更好的可行动作。</td><td>固定场景、候选动作和执行器，分别执行模型首选与其他候选，比较送达和货损。</td></tr>
-<tr><th>传感器与感知</th><td>目前没有单独量化箱面位置、尺寸或朝向误差导致的损失。</td><td>保持其他条件不变，依次用仿真真值替换箱面位置、尺寸和朝向，测量送达率变化。</td></tr>
+<tr><th>传感器与感知</th><td>当前相机不叠加噪点、模糊或暗角，雷达关闭模拟测距和角度噪声及随机丢点。估计的箱面仍可能偏离真值。</td><td>保持其他条件不变，依次用仿真真值替换箱面位置、尺寸和朝向，测量送达率变化。</td></tr>
 </tbody></table>
 <h2 id="coverage">验证范围</h2>
 <p>实验固定同一款吸具和 20 尺标准集装箱。一个场景对应一辆仿真车的装载布局。同一辆车测试两种方法计两局，场景只计一个。</p>

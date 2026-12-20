@@ -120,13 +120,32 @@ article nav{gap:6px 15px}
 #unload-evidence .sep{height:1px;background:var(--border);margin:14px 0}
 @container(max-width:380px){#unload-evidence .grid{gap:5px;grid-template-columns:1fr 68px 1.22fr}}
 
+
+.sensors {border-left:3px solid var(--bar);padding:8px 13px;background:var(--head);font-size:15px}
+.live-nav {display:flex;gap:8px 18px;flex-wrap:wrap;margin:8px 0 20px}
+.live-nav a {text-decoration:none;font-weight:500}
+.live-nav a:hover {text-decoration:underline}
+.live-top {margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.live-top time {color:var(--muted);font-size:14px}
+.live-top p {margin:2px 0}
+#snapshot {scroll-margin-top:14px}
+#snapshot .wrap+details {margin-top:12px}
+#snapshot td,#snapshot th {font-size:14px}
+#snapshot .report th,#snapshot .report td {white-space:normal;min-width:7em}
+#snapshot h2 {margin-top:22px}
+#snapshot small{display:block;font-size:14px;color:var(--muted);margin:0 0 8px}
+@media(max-width:540px){.live-nav{gap:4px 12px;font-size:14px}.sensors{font-size:14px}}
 </style></head><body><main>
-<h1>卸货实验进度</h1><p><a href="review-20261220/">本次复核独立页</a>　<a href="#previous">历史汇报</a></p>
+<h1>卸货实验进度</h1>
+<!-- progress:start -->
+<section class="live-top" aria-label="最近一次实验快照"><time>进度快照　2026-12-20 15:33 UTC</time><p>局部验证共 14 局，覆盖 6 个场景。有效完结 5 局，在跑 9 局。V4 已记录 8 / 20 轮（在训）。</p></section><nav class="live-nav" aria-label="页面导航"><a href="#snapshot">本轮进度</a><a href="#issues">问题表</a><a href="review-20261220/">复核独立页</a><a href="#previous">历史汇报</a></nav>
+<!-- progress:end -->
 <article id="review-20261220">
 <header class="brief">
 <div class="stamp">2026 年 12 月 20 日　·　仿真复核</div>
 <h2>卸货失败分析与验证范围</h2>
-<p>当前优先处理搬运路径和训练标签。吸具已经吸住纸箱，机器人仍可能因为回撤空间不够、手臂无法到达或避碰保护而放回纸箱。现有对照尚不足以判断传感器和模型选箱各自造成了多少损失。</p>
+<p>当前优先处理搬运路径和训练标签。吸具已经吸住纸箱，机器人仍可能因为回撤空间不够、手臂无法到达或避碰保护而放回纸箱。现有对照尚不足以区分箱面估计与模型选箱各自造成的损失。</p>
+<p class="sensors"><strong>当前仿真配置</strong>　相机和激光雷达均采用无附加噪声设置。遮挡、分辨率和箱面估计误差仍会影响观测。旧录制按采集时的配置解释，重算后的输入单独核对。</p>
 </header>
 <nav aria-label="复核目录"><a href="#issues">问题表</a><a href="#coverage">验证范围</a><a href="#replays">动作回放</a><a href="#scores">指标更正</a><a href="#next">验证顺序</a></nav>
 <figure aria-label="从感知到卸货的执行流程">
@@ -162,7 +181,7 @@ article nav{gap:6px 15px}
 <use href="#sc-camera" transform="translate(0 34)"/>
 <g fill="var(--b)" stroke="none"><circle cx="112" cy="34" r="2"/><circle cx="119" cy="63" r="2"/><circle cx="105" cy="68" r="2"/><circle cx="139" cy="81" r="2"/><circle cx="148" cy="66" r="2"/></g>
 </svg>
-<div><h3>传感器</h3><div>识别箱面和位置</div><span class="tag">误差影响待量化</span></div>
+<div><h3>相机与激光雷达</h3><div>无附加噪声</div><span class="tag">感知误差待量化</span></div>
 </div>
 <svg class="pipe" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
 <defs><marker id="sc-head" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
@@ -228,7 +247,7 @@ article nav{gap:6px 15px}
 <tr><th>升降调度</th><td>同一站位下，吸取尝试次数变化会清空已尝试的高度。起吸失败时箱堆可能没有改变。</td><td>按箱堆和可达目标的实际变化决定是否重试。记录空载升降次数和额外用时，核实是否发生反复升降。</td></tr>
 <tr><th>训练数据</th><td>短程试拉只覆盖部分动作。140 次未送达中，134 次试拉没有异常标记。</td><td>送达只用完整执行结果。规则拒绝、预抓拦停和试拉中掉落分别记录。</td></tr>
 <tr><th>端到端模型</th><td>离线送达预测有一定区分度，尚不清楚模型有多少次错过了更好的可行动作。</td><td>固定场景、候选动作和执行器，分别执行模型首选与其他候选，比较送达和货损。</td></tr>
-<tr><th>传感器与感知</th><td>目前没有单独量化箱面位置、尺寸或朝向误差导致的损失。</td><td>保持其他条件不变，依次用仿真真值替换箱面位置、尺寸和朝向，测量送达率变化。</td></tr>
+<tr><th>传感器与感知</th><td>当前相机不叠加噪点、模糊或暗角，雷达关闭模拟测距和角度噪声及随机丢点。估计的箱面仍可能偏离真值。</td><td>保持其他条件不变，依次用仿真真值替换箱面位置、尺寸和朝向，测量送达率变化。</td></tr>
 </tbody></table>
 <h2 id="coverage">验证范围</h2>
 <p>实验固定同一款吸具和 20 尺标准集装箱。一个场景对应一辆仿真车的装载布局。同一辆车测试两种方法计两局，场景只计一个。</p>
@@ -301,6 +320,40 @@ article nav{gap:6px 15px}
 <li><b>模型与感知。</b>固定执行器，分别比较候选排序和箱面输入。最后使用独立测试车辆，按档报告整车送达、掉箱、倒塌和提前停止。</li>
 </ol>
 </article>
+<!-- snapshot:start -->
+<section id="snapshot"><h2>本轮实验进度</h2>
+<small>送达和开抓次数只取已通过物理审计的整局报告。底盘动作含首次进车，按轴向移动至少 1 厘米计数。横线表示尚无可用结果。</small>
+<div class="wrap"><table class=""><thead><tr><th scope="col">方法</th><th scope="col">场景</th><th scope="col">状态</th><th scope="col">送达</th><th scope="col">开抓</th><th scope="col">底盘动作</th><th scope="col">未执行</th><th scope="col">前进</th><th scope="col">移动被拦</th><th scope="col">物理审计</th></tr></thead><tbody><tr><td>自研</td><td>0 档 · 1000100</td><td>跑完</td><td>27</td><td>31</td><td>5</td><td>70</td><td>5</td><td>3</td><td>通过</td></tr>
+<tr><td>自研</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>4</td><td>42</td><td>4</td><td>0</td><td>—</td></tr>
+<tr><td>自研</td><td>0 档 · 1000124</td><td>跑完</td><td>19</td><td>24</td><td>1</td><td>24</td><td>1</td><td>1</td><td>通过</td></tr>
+<tr><td>自研</td><td>1 档 · 1000101</td><td>跑完</td><td>8</td><td>16</td><td>2</td><td>23</td><td>2</td><td>0</td><td>通过</td></tr>
+<tr><td>自研</td><td>1 档 · 1000104</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>16</td><td>2</td><td>1</td><td>—</td></tr>
+<tr><td>自研</td><td>1 档 · 1000109</td><td>在跑</td><td>—</td><td>—</td><td>0</td><td>8</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>规则</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>5</td><td>56</td><td>5</td><td>2</td><td>—</td></tr>
+<tr><td>规则</td><td>0 档 · 1000113</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>27</td><td>2</td><td>0</td><td>—</td></tr>
+<tr><td>规则</td><td>0 档 · 1000124</td><td>跑完</td><td>19</td><td>23</td><td>1</td><td>19</td><td>1</td><td>1</td><td>通过</td></tr>
+<tr><td>规则</td><td>1 档 · 1000101</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>14</td><td>2</td><td>0</td><td>—</td></tr>
+<tr><td>规则</td><td>1 档 · 1000104</td><td>跑完</td><td>5</td><td>13</td><td>1</td><td>15</td><td>2</td><td>1</td><td>通过</td></tr>
+<tr><td>规则</td><td>1 档 · 1000109</td><td>在跑</td><td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>参考</td><td>0 档 · 1000100</td><td>在跑</td><td>—</td><td>—</td><td>1</td><td>18</td><td>1</td><td>2</td><td>—</td></tr>
+<tr><td>参考</td><td>0 档 · 1000124</td><td>在跑</td><td>—</td><td>—</td><td>2</td><td>27</td><td>2</td><td>0</td><td>—</td></tr></tbody></table></div>
+<h3>数据与训练</h3><small>录制按有效整局计数。文件覆盖、相机视图、独立决策分别统计。此处 V4 训练沿用原任务，未采用本次更正后的训练器。</small>
+<div class="wrap"><table class=""><thead><tr><th scope="col">项目</th><th scope="col">完成</th><th scope="col">总量</th><th scope="col">单位</th><th scope="col">进度</th><th scope="col">状态</th></tr></thead><tbody><tr><td>第一批录制，已有有效整局报告</td><td>98</td><td>103</td><td>辆</td><td>95.1%</td><td>有报告 98 辆</td></tr>
+<tr><td>第一批回访试拉文件</td><td>2982</td><td>3098</td><td>个决策</td><td>96.3%</td><td>未齐</td></tr>
+<tr><td>第一批决策时刻雷达回访文件</td><td>3098</td><td>3098</td><td>个决策</td><td>100.0%</td><td>齐全</td></tr>
+<tr><td>第一批上相机彩色图</td><td>3098</td><td>3098</td><td>帧</td><td>100.0%</td><td>齐全</td></tr>
+<tr><td>第一批下相机彩色图</td><td>3098</td><td>3098</td><td>帧</td><td>100.0%</td><td>齐全</td></tr>
+<tr><td>第一批样本文件，按相机分开计数</td><td>5798</td><td>—</td><td>个视图</td><td>—</td><td>筛选后文件数</td></tr>
+<tr><td>第一批配套雷达特征文件</td><td>5798</td><td>5798</td><td>个视图</td><td>100.0%</td><td>齐全</td></tr>
+<tr><td>训练划分，合并上、下相机</td><td>2339</td><td>—</td><td>个决策</td><td>—</td><td>79 个场景</td></tr>
+<tr><td>验证划分，合并上、下相机</td><td>541</td><td>—</td><td>个决策</td><td>—</td><td>21 个场景</td></tr>
+<tr><td>V4 训练，按完成的轮次统计</td><td>8</td><td>20</td><td>轮</td><td>40.0%</td><td>在训</td></tr>
+<tr><td>第二批录制，已有有效整局报告</td><td>98</td><td>197</td><td>辆</td><td>49.7%</td><td>有报告 101 辆，在录 20 辆</td></tr>
+<tr><td>第二批回访文件</td><td>1761</td><td>2666</td><td>个决策</td><td>66.1%</td><td>暂停新回访</td></tr>
+<tr><td>第二批上相机彩色图</td><td>2604</td><td>2666</td><td>帧</td><td>97.7%</td><td>未齐</td></tr>
+<tr><td>第二批下相机彩色图</td><td>2588</td><td>2666</td><td>帧</td><td>97.1%</td><td>未齐</td></tr></tbody></table></div>
+</section>
+<!-- snapshot:end -->
 <details id="previous"><summary>历史汇报 · 12 月 20 日复核前的快照，旧指标已停用</summary>
 <p class="when">更新于 12-20 09:32（美东时间），查进度时更新。</p>
 <p class="lede"><b>今天的三件修法验证：跑完 0 / 14 局，在跑 14。新模型：在训。</b></p>
