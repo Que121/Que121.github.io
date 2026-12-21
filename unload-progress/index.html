@@ -199,21 +199,19 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-21 01:05 UTC</time></header>
+<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-21 01:07 UTC</time></header>
 <h2 id="work-title">四档卸货评测 · 两条基线运行中</h2>
 <p class="wp-lead">同一货堆有几种可抓方案。我们希望机器人在动手前预判每种方案能送达多少箱、会不会带倒旁箱，再选下一抓。当前先在同一批 80 辆车上跑完真值参考和规则基线。</p>
 <nav aria-label="本次进度"><a href="#two-baselines">基线进度</a><a href="#methods-now">方法区别</a><a href="#hold-summary">已有结论</a><a href="#priorities">后续验证</a><a href="#issues">失败分析</a></nav>
 <section id="two-baselines"><h3>真值参考与规则基线</h3>
-<p><strong>真值通过 4 / 80 辆，规则通过 0 / 80 辆。</strong> 两方共有 12 局在跑。每档各 20 辆，同一辆车两方均通过核验才纳入比较。</p>
+<p><strong>真值通过 5 / 80 辆，规则通过 0 / 80 辆。</strong> 两方共有 11 局在跑。每档各 20 辆，同一辆车两方均通过核验才纳入比较。</p>
 <div class="wrap"><table><thead><tr><th>档位</th><th>真值通过 / 在跑</th><th>规则通过 / 在跑</th><th>同车配齐</th><th>真值逐车送达</th></tr></thead>
-<tbody>
-<tr><th scope="row">0 档</th><td>1 / 2</td><td>0 / 1</td><td>0 / 20</td><td>23 箱</td></tr>
-<tr><th scope="row">1 档</th><td>1 / 2</td><td>0 / 1</td><td>0 / 20</td><td>30 箱</td></tr>
+<tbody><tr><th scope="row">0 档</th><td>1 / 2</td><td>0 / 1</td><td>0 / 20</td><td>23 箱</td></tr>
+<tr><th scope="row">1 档</th><td>2 / 1</td><td>0 / 1</td><td>0 / 20</td><td>31 箱、30 箱</td></tr>
 <tr><th scope="row">2 档</th><td>0 / 3</td><td>0 / 1</td><td>0 / 20</td><td>待核验</td></tr>
 <tr><th scope="row">3 档</th><td>2 / 1</td><td>0 / 1</td><td>0 / 20</td><td>7 箱、12 箱</td></tr>
-<tr><th scope="row">合计</th><td>4 / 8</td><td>0 / 4</td><td>0 / 80</td><td>72 箱</td></tr>
-</tbody></table></div>
-<p>真值已完成的 4 局均因无可选动作提前停止。每车任务目标 40 箱，合计送达 72 / 160 箱。四车实际装载共 2,041 箱。2 档尚无成绩，不能据此比较两种方法。</p>
+<tr><th scope="row">合计</th><td>5 / 7</td><td>0 / 4</td><td>0 / 80</td><td>103 箱</td></tr></tbody></table></div>
+<p>真值已通过的 5 局中，5 局因无可选动作提前停止。每车任务 40 箱，已送达 103 / 200 箱，实际装载共 2,459 箱。2 档尚无成绩，不能据此比较两种方法。</p>
 <p class="wp-note">本页为手动快照。自研评测、采集、训练和自动发布保持暂停。早期三方统计与本次基线来自同一批开发车，不能相加。</p></section>
 <section id="methods-now"><h3>三种方法的区别</h3>
 <ul><li><b>规则基线</b>　与自研共用感知和候选。只看最前沿 5 厘米内的可选动作，优先取箱顶最高的，同高时取更靠前的。保留可行性检查，不用预测后果排序。</li>
