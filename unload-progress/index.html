@@ -199,25 +199,32 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 </style></head><body><main>
 <h1>卸货实验进度</h1>
 <!-- progress:start -->
-<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-21 01:07 UTC</time></header>
+<section id="work-progress" aria-labelledby="work-title"><header><span>SENAD · 卸货仿真</span><time>进度快照　2026-12-21 01:39 UTC</time></header>
 <h2 id="work-title">四档卸货评测 · 两条基线运行中</h2>
 <p class="wp-lead">同一货堆有几种可抓方案。我们希望机器人在动手前预判每种方案能送达多少箱、会不会带倒旁箱，再选下一抓。当前先在同一批 80 辆车上跑完真值参考和规则基线。</p>
-<nav aria-label="本次进度"><a href="#two-baselines">基线进度</a><a href="#methods-now">方法区别</a><a href="#hold-summary">已有结论</a><a href="#priorities">后续验证</a><a href="#issues">失败分析</a></nav>
+<nav aria-label="本次进度"><a href="#two-baselines">基线进度</a><a href="#methods-now">方法区别</a><a href="#load-conditions">装载核验</a><a href="#hold-summary">已有结论</a><a href="#priorities">后续验证</a><a href="#issues">失败分析</a></nav>
 <section id="two-baselines"><h3>真值参考与规则基线</h3>
-<p><strong>真值通过 5 / 80 辆，规则通过 0 / 80 辆。</strong> 两方共有 11 局在跑。每档各 20 辆，同一辆车两方均通过核验才纳入比较。</p>
-<div class="wrap"><table><thead><tr><th>档位</th><th>真值通过 / 在跑</th><th>规则通过 / 在跑</th><th>同车配齐</th><th>真值逐车送达</th></tr></thead>
-<tbody><tr><th scope="row">0 档</th><td>1 / 2</td><td>0 / 1</td><td>0 / 20</td><td>23 箱</td></tr>
+<p><strong>真值已通过 7 局、在跑 5 局，规则已通过 1 局、在跑 6 局，双方有效配对 1/80。</strong> 每档各 20 辆。只有同一辆车两方均通过核验才纳入比较。</p><div style="display:flex;flex-wrap:wrap;gap:12px 32px;margin:15px 0"><div style="flex:1 0 160px"><strong>真值已核验　7/80</strong><div style="background:rgba(128,144,169,.2);height:10px;border-radius:3px;margin-top:6px"><div style="width:8.75%;background:#3964b8;height:10px;border-radius:3px"></div></div></div><div style="flex:1 0 160px"><strong>规则已核验　1/80</strong><div style="background:rgba(128,144,169,.2);height:10px;border-radius:3px;margin-top:6px"><div style="width:1.25%;background:#7555af;height:10px;border-radius:3px"></div></div></div><div style="flex:1 0 160px"><strong>同车配齐　1/80</strong><div style="background:rgba(128,144,169,.2);height:10px;border-radius:3px;margin-top:6px"><div style="width:1.25%;background:#078574;height:10px;border-radius:3px"></div></div></div></div><div class="wrap"><table><thead><tr><th>档位</th><th>真值通过 / 在跑</th><th>规则通过 / 在跑</th><th>同车配齐</th><th>真值逐车送达</th></tr></thead>
+<tbody><tr><th scope="row">0 档</th><td>3 / 0</td><td>1 / 2</td><td>1 / 20</td><td>40 箱、40 箱、23 箱</td></tr>
 <tr><th scope="row">1 档</th><td>2 / 1</td><td>0 / 1</td><td>0 / 20</td><td>31 箱、30 箱</td></tr>
-<tr><th scope="row">2 档</th><td>0 / 3</td><td>0 / 1</td><td>0 / 20</td><td>待核验</td></tr>
-<tr><th scope="row">3 档</th><td>2 / 1</td><td>0 / 1</td><td>0 / 20</td><td>7 箱、12 箱</td></tr>
-<tr><th scope="row">合计</th><td>5 / 7</td><td>0 / 4</td><td>0 / 80</td><td>103 箱</td></tr></tbody></table></div>
-<p>真值已通过的 5 局中，5 局因无可选动作提前停止。每车任务 40 箱，已送达 103 / 200 箱，实际装载共 2,459 箱。2 档尚无成绩，不能据此比较两种方法。</p>
-<p class="wp-note">本页为手动快照。自研评测、采集、训练和自动发布保持暂停。早期三方统计与本次基线来自同一批开发车，不能相加。</p></section>
+<tr><th scope="row">2 档</th><td>0 / 3</td><td>0 / 0</td><td>0 / 20</td><td>待核验</td></tr>
+<tr><th scope="row">3 档</th><td>2 / 1</td><td>0 / 3</td><td>0 / 20</td><td>7 箱、12 箱</td></tr>
+<tr><th scope="row">合计</th><td>7 / 5</td><td>1 / 6</td><td>1 / 80</td><td>183 箱</td></tr></tbody></table></div>
+<p>真值已通过的 7 局中，5 局因无可选动作提前停止。每车任务 40 箱，已送达 183 / 280 箱，实际装载共 3,011 箱。</p><p>首辆配齐的是 0 档车。真值送达 40 箱，规则送达 12 箱后提前停止。两者整局倒塌分别为 0 箱和 3 箱。该车只说明一组初态下的差异。</p><p>两次规则任务因感知服务未恢复而超时，保留原记录并按原车号重新排队。中断记录不按零分统计。</p><p class="wp-note">本页为手动快照。自研评测、采集、训练和自动发布保持暂停。早期三方统计与本次基线来自同一批开发车，不能相加。</p></section>
 <section id="methods-now"><h3>三种方法的区别</h3>
 <ul><li><b>规则基线</b>　与自研共用感知和候选。只看最前沿 5 厘米内的可选动作，优先取箱顶最高的，同高时取更靠前的。保留可行性检查，不用预测后果排序。</li>
 <li><b>真值参考</b>　使用仿真中的真实箱体状态，最多试拉 6 个可达候选后选择。拥有额外信息，也会提前停机。</li>
 <li><b>自研方法</b>　比较候选的送达收益和旁箱风险。与规则同车比较，才能检验学习排序的实际收益。</li></ul></section>
-<h3>前一阶段的验证结果</h3>
+<section id="load-conditions"><h3>四档装载核验</h3>
+<p>本轮基线继续使用原开发车。另为 300 辆训练来源车和 80 辆开发车制作满载候选。保留原有前排、散件和箱型，向车厢内端补排。候选仍需核验静置、进车与碰撞。</p><div style="max-width:680px;margin:18px auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 194" width="100%" role="img" aria-label="四档最近货物与主货墙到门距离中位数对比，数值列于下表"><g font-size="13" fill="currentColor"><circle cx="13" cy="14" r="5" fill="#b55713"/><text x="24" y="19">最近货物</text><rect x="122" y="9" width="10" height="10" fill="#3762bd"/><text x="139" y="19">主货墙</text><text x="428" text-anchor="end" y="19">距门距离</text><path d="M52.0 33V164" stroke="currentColor" opacity=".15"/><text x="52.0" y="183" text-anchor="middle">门口</text><path d="M138.4 33V164" stroke="currentColor" opacity=".15"/><text x="138.4" y="183" text-anchor="middle">40</text><path d="M224.8 33V164" stroke="currentColor" opacity=".15"/><text x="224.8" y="183" text-anchor="middle">80</text><path d="M311.20000000000005 33V164" stroke="currentColor" opacity=".15"/><text x="311.20000000000005" y="183" text-anchor="middle">120</text><path d="M397.6 33V164" stroke="currentColor" opacity=".15"/><text x="397.6" y="183" text-anchor="middle">160 cm</text><text x="5" y="51">0 档</text><path d="M52 41H71.00800000000001 M52 53H71.00800000000001" stroke="currentColor" opacity=".38" stroke-width="2"/><circle cx="71.00800000000001" cy="41" r="4.4" fill="#b55713"/><rect x="66.808" y="48.8" width="8.4" height="8.4" fill="#3762bd"/><text x="81.00800000000001" y="57">8.8</text><text x="5" y="85">1 档</text><path d="M52 75H65.176 M52 87H65.176" stroke="currentColor" opacity=".38" stroke-width="2"/><circle cx="65.176" cy="75" r="4.4" fill="#b55713"/><rect x="60.976" y="82.8" width="8.4" height="8.4" fill="#3762bd"/><text x="75.176" y="91">6.1</text><text x="5" y="119">2 档</text><path d="M52 109H67.552 M52 121H155.464" stroke="currentColor" opacity=".38" stroke-width="2"/><circle cx="67.552" cy="109" r="4.4" fill="#b55713"/><rect x="151.264" y="116.8" width="8.4" height="8.4" fill="#3762bd"/><text x="165.464" y="125">47.9</text><text x="5" y="153">3 档</text><path d="M52 143H69.28 M52 155H381.184" stroke="currentColor" opacity=".38" stroke-width="2"/><circle cx="69.28" cy="143" r="4.4" fill="#b55713"/><rect x="376.98400000000004" y="150.8" width="8.4" height="8.4" fill="#3762bd"/><text x="391.184" y="159">152.4</text></g></svg></div>
+<div class="wrap"><table><thead><tr><th>档位</th><th>装载特征</th><th>离门最近的货物</th><th>主货墙距门</th></tr></thead><tbody>
+<tr><th scope="row">0 档</th><td>规则堆叠</td><td>8.8 cm</td><td>8.8 cm</td></tr>
+<tr><th scope="row">1 档</th><td>多规格混装</td><td>6.1 cm</td><td>6.1 cm</td></tr>
+<tr><th scope="row">2 档</th><td>少量散件与高差</td><td>7.2 cm</td><td>47.9 cm</td></tr>
+<tr><th scope="row">3 档</th><td>散件、破损与混合货物</td><td>8.0 cm</td><td>152.4 cm</td></tr>
+</tbody></table></div>
+<p>每档 95 辆，表内距离取中位数。3 档中 82 辆受门口散件占位限制，无法再放下一整排同规格货箱。散件上方仍有空隙。后排与内端壁之间约留 3 cm。以上为几何测量，尚无满载版卸货成绩。</p>
+<p class="wp-note">最终测试已按清单生成 500 个静态候选，每档 125 个。12 个需额外几何复核，全部尚未物理验收，也未跑策略。原开发车不计入最终测试。完成装载核验前，候选不进入训练或正式评测。</p></section><h3>前一阶段的验证结果</h3>
 <p>新增独立验证中，5 组动作的旁箱代价全部相同，暂时无法判断模型能否选出更安全的抓法。</p>
 <section id="hold-summary"><h3>自研方法验证摘要</h3>
 <div class="wrap"><table><thead><tr><th>检验</th><th>有效对照</th><th>现有证据</th></tr></thead><tbody>
@@ -225,7 +232,7 @@ main>details.wp-ref,main>details#previous{margin-top:0}
 <tr><th scope="row">新增独立验证</th><td><b>0 / 5 组</b>可分优劣</td><td>五组均为平局，风险选择正确率无法计算。</td></tr>
 <tr><th scope="row">加入排序损失</th><td><b>0 / 347</b> 次换选</td><td>固定训练动作和模型起点，单独增加排序损失，首选动作全部不变。</td></tr>
 <tr><th scope="row">小规模整车</th><td><b>1 / 12 辆</b>配齐</td><td>V8 和冻结 V6 各送达 2 箱，均提前停止。没有规则配对。</td></tr>
-<tr><th scope="row">四档开发评测</th><td><b>0 / 80 辆</b>配齐</td><td>6 局通过，自研 2 局、真值参考 4 局、规则 0 局。尚不能比较自研和规则。</td></tr>
+<tr><th scope="row">四档开发评测</th><td><b>0 / 80 辆</b>配齐</td><td>恢复前 6 局通过，自研 2 局、真值参考 4 局、规则 0 局。尚不能比较自研和规则。</td></tr>
 </tbody></table></div>
 <p class="wp-note">以下记录基线恢复前的研究进度。小规模整车所用的 12 辆来自 80 辆开发集。最终测试尚无成绩。</p>
 </section>
